@@ -1,0 +1,165 @@
+{
+  "date": "2026-10-30",
+  "versions": {
+    "wordpress": "7.1.3",
+    "php": "8.3.36",
+    "mysql": "5.7.44",
+    "node": "22.13.1",
+    "chromium": "156.0.8078.4"
+  },
+  "checks": [
+    {
+      "label": "pretty/guest: private library persists, edits independently, places page/folder/Dock"
+    },
+    {
+      "label": "pretty/guest: personal search includes private library and hidden folder/Dock positions"
+    },
+    {
+      "label": "pretty/guest: HTML merge retains old IDs, full private tree and distinct parameters; skips duplicate"
+    },
+    {
+      "label": "pretty/guest: recovery point scope and preview are visible"
+    },
+    {
+      "label": "pretty/guest: actual snapshot restore removes later import and preserves earlier desktop"
+    },
+    {
+      "label": "pretty/guest: wide compact/free tiles fit; real simulated touch scroll preserves order and long press opens menu"
+    },
+    {
+      "label": "pretty/guest: 390px settings/market/folder/note controls have usable width"
+    },
+    {
+      "label": "pretty/guest: 768px settings/market/folder/note controls have usable width"
+    },
+    {
+      "label": "pretty/guest: 1366px settings/market/folder/note controls have usable width"
+    },
+    {
+      "label": "pretty/guest: 1440px settings/market/folder/note controls have usable width"
+    },
+    {
+      "label": "pretty/guest: requested REST address form and guest write isolation verified"
+    },
+    {
+      "label": "pretty/account: private library persists, edits independently, places page/folder/Dock"
+    },
+    {
+      "label": "pretty/account: personal search includes private library and hidden folder/Dock positions"
+    },
+    {
+      "label": "pretty/account: HTML merge retains old IDs, full private tree and distinct parameters; skips duplicate"
+    },
+    {
+      "label": "pretty/account: recovery point scope and preview are visible"
+    },
+    {
+      "label": "pretty/account: actual snapshot restore removes later import and preserves earlier desktop"
+    },
+    {
+      "label": "pretty/account: lost committed response survives reload and receipt confirms without resending"
+    },
+    {
+      "label": "pretty/account: migration cancel writes nothing; explicit merge preserves account and local data"
+    },
+    {
+      "label": "pretty/account: wide compact/free tiles fit; real simulated touch scroll preserves order and long press opens menu"
+    },
+    {
+      "label": "pretty/account: 390px settings/market/folder/note controls have usable width"
+    },
+    {
+      "label": "pretty/account: 768px settings/market/folder/note controls have usable width"
+    },
+    {
+      "label": "pretty/account: 1366px settings/market/folder/note controls have usable width"
+    },
+    {
+      "label": "pretty/account: 1440px settings/market/folder/note controls have usable width"
+    },
+    {
+      "label": "pretty/account: requested REST address form and guest write isolation verified"
+    },
+    {
+      "label": "pretty/account: A → B → A private library and snapshots remain isolated; cross-user access denied"
+    },
+    {
+      "label": "query/guest: private library persists, edits independently, places page/folder/Dock"
+    },
+    {
+      "label": "query/guest: personal search includes private library and hidden folder/Dock positions"
+    },
+    {
+      "label": "query/guest: HTML merge retains old IDs, full private tree and distinct parameters; skips duplicate"
+    },
+    {
+      "label": "query/guest: recovery point scope and preview are visible"
+    },
+    {
+      "label": "query/guest: actual snapshot restore removes later import and preserves earlier desktop"
+    },
+    {
+      "label": "query/guest: wide compact/free tiles fit; real simulated touch scroll preserves order and long press opens menu"
+    },
+    {
+      "label": "query/guest: 390px settings/market/folder/note controls have usable width"
+    },
+    {
+      "label": "query/guest: 768px settings/market/folder/note controls have usable width"
+    },
+    {
+      "label": "query/guest: 1366px settings/market/folder/note controls have usable width"
+    },
+    {
+      "label": "query/guest: 1440px settings/market/folder/note controls have usable width"
+    },
+    {
+      "label": "query/guest: requested REST address form and guest write isolation verified"
+    },
+    {
+      "label": "query/account: private library persists, edits independently, places page/folder/Dock"
+    },
+    {
+      "label": "query/account: personal search includes private library and hidden folder/Dock positions"
+    },
+    {
+      "label": "query/account: HTML merge retains old IDs, full private tree and distinct parameters; skips duplicate"
+    },
+    {
+      "label": "query/account: recovery point scope and preview are visible"
+    },
+    {
+      "label": "query/account: actual snapshot restore removes later import and preserves earlier desktop"
+    },
+    {
+      "label": "query/account: lost committed response survives reload and receipt confirms without resending"
+    },
+    {
+      "label": "query/account: migration cancel writes nothing; explicit merge preserves account and local data"
+    },
+    {
+      "label": "query/account: wide compact/free tiles fit; real simulated touch scroll preserves order and long press opens menu"
+    },
+    {
+      "label": "query/account: 390px settings/market/folder/note controls have usable width"
+    },
+    {
+      "label": "query/account: 768px settings/market/folder/note controls have usable width"
+    },
+    {
+      "label": "query/account: 1366px settings/market/folder/note controls have usable width"
+    },
+    {
+      "label": "query/account: 1440px settings/market/folder/note controls have usable width"
+    },
+    {
+      "label": "query/account: requested REST address form and guest write isolation verified"
+    },
+    {
+      "label": "query/account: A → B → A private library and snapshots remain isolated; cross-user access denied"
+    }
+  ],
+  "errors": [],
+  "realMobileDevice": "not tested",
+  "status": "passed"
+}

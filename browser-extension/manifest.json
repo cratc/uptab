@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "uptab 导航与收藏",
+  "description": "新标签页直达自己的 uptab 导航，确认后收藏当前网页。",
+  "version": "0.4.0",
+  "minimum_chrome_version": "102",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "chrome_url_overrides": { "newtab": "newtab.html" },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "action": { "default_popup": "popup.html", "default_title": "收藏到 uptab" },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+}

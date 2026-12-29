@@ -1,0 +1,126 @@
+{
+  "date": "2026-10-30",
+  "versions": {
+    "wordpress": "7.1.3",
+    "php": "8.3.36",
+    "mysql": "5.7.44",
+    "chromium": "156.0.8078.4"
+  },
+  "checks": [
+    {
+      "name": "Fresh guest opens desktop directly without first-run help, including after refresh",
+      "status": "passed"
+    },
+    {
+      "name": "pretty: guest draft survives refresh and clears after confirmed save",
+      "status": "passed"
+    },
+    {
+      "name": "pretty: guest ZIP preview and complete restore",
+      "status": "passed"
+    },
+    {
+      "name": "pretty: local calculator and corner minimal control retain layout",
+      "status": "passed"
+    },
+    {
+      "name": "pretty: two clients detect same-revision conflict",
+      "status": "passed"
+    },
+    {
+      "name": "pretty: UI conflict keeps note draft",
+      "status": "passed"
+    },
+    {
+      "name": "pretty: personal media binary and other-user/anonymous isolation",
+      "status": "passed"
+    },
+    {
+      "name": "pretty: new components and timer survive refresh",
+      "status": "passed"
+    },
+    {
+      "name": "pretty: paused timer freezes and two tabs produce one completion record",
+      "status": "passed"
+    },
+    {
+      "name": "pretty: account full backup UI",
+      "status": "passed"
+    },
+    {
+      "name": "pretty: data controls fit 390px",
+      "status": "passed"
+    },
+    {
+      "name": "pretty: data controls fit 768px",
+      "status": "passed"
+    },
+    {
+      "name": "pretty: data controls fit 1366px",
+      "status": "passed"
+    },
+    {
+      "name": "pretty: data controls fit 1440px",
+      "status": "passed"
+    },
+    {
+      "name": "query: guest draft survives refresh and clears after confirmed save",
+      "status": "passed"
+    },
+    {
+      "name": "query: guest ZIP preview and complete restore",
+      "status": "passed"
+    },
+    {
+      "name": "query: local calculator and corner minimal control retain layout",
+      "status": "passed"
+    },
+    {
+      "name": "query: two clients detect same-revision conflict",
+      "status": "passed"
+    },
+    {
+      "name": "query: UI conflict keeps note draft",
+      "status": "passed"
+    },
+    {
+      "name": "query: personal media binary and other-user/anonymous isolation",
+      "status": "passed"
+    },
+    {
+      "name": "query: new components and timer survive refresh",
+      "status": "passed"
+    },
+    {
+      "name": "query: paused timer freezes and two tabs produce one completion record",
+      "status": "passed"
+    },
+    {
+      "name": "query: account full backup UI",
+      "status": "passed"
+    },
+    {
+      "name": "query: data controls fit 390px",
+      "status": "passed"
+    },
+    {
+      "name": "query: data controls fit 768px",
+      "status": "passed"
+    },
+    {
+      "name": "query: data controls fit 1366px",
+      "status": "passed"
+    },
+    {
+      "name": "query: data controls fit 1440px",
+      "status": "passed"
+    },
+    {
+      "name": "No uncaught browser errors",
+      "status": "passed"
+    }
+  ],
+  "errors": [],
+  "realMobileDevice": "not tested",
+  "userObservation": "User reported local website 502; PHP CGI restarted and HTTP 200 verified. User retested add/import, search, refresh draft recovery and full backup, and replied: 能打开，流程正常."
+}

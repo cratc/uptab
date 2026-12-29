@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>uptab 前端预览</title>
+</head>
+<body>
+  <div id="uptab-app"></div>
+
+  <script>
+    // 这个文件只给纯组件调试用。
+    // 在 WordPress 页面里打开时，uptabConfig 由 PHP 注入，不用这里。
+    // 想在本地连真实接口：先登录站点，再把站点的 nonce 当参数带过来，
+    //   http://127.0.0.1:5173/?nonce=xxxx
+    const query = new URLSearchParams(location.search);
+    window.uptabConfig = {
+      routes: {
+        bootstrap: '/wp-json/uptab/v1/bootstrap',
+        pages: '/wp-json/uptab/v1/pages',
+        settings: '/wp-json/uptab/v1/settings',
+        libraryCategories: '/wp-json/uptab/v1/library/categories',
+        librarySites: '/wp-json/uptab/v1/library/sites',
+        libraryFetch: '/wp-json/uptab/v1/library/fetch',
+        items: '/wp-json/uptab/v1/items',
+        media: '/wp-json/wp/v2/media',
+      },
+      nonce: query.get('nonce') || '',
+      version: 'dev-preview',
+      user: { id: 0, name: 'dev' },
+    };
+  </script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

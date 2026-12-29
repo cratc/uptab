@@ -1,0 +1,90 @@
+{
+  "date": "2026-10-30",
+  "method": "Production bundle in isolated browser; public read endpoints mocked; external images blocked; no production API writes",
+  "checks": [
+    {
+      "viewport": "1440x900",
+      "tiles": 8,
+      "pages": 3,
+      "errors": []
+    },
+    {
+      "viewport": "390x844",
+      "panel": {
+        "box": {
+          "x": 40,
+          "y": 92,
+          "width": 310,
+          "height": 660,
+          "top": 92,
+          "right": 350,
+          "bottom": 752,
+          "left": 40
+        },
+        "scrollWidth": 308
+      },
+      "body": {
+        "box": {
+          "x": 261,
+          "y": 93,
+          "width": 88,
+          "height": 658,
+          "top": 93,
+          "right": 349,
+          "bottom": 751,
+          "left": 261
+        },
+        "scrollWidth": 88
+      },
+      "close": {
+        "x": 302,
+        "y": 141,
+        "width": 24.265625,
+        "height": 32,
+        "top": 141,
+        "right": 326.265625,
+        "bottom": 173,
+        "left": 302
+      }
+    },
+    {
+      "viewport": "390x844",
+      "market": {
+        "box": {
+          "x": 32,
+          "y": 135.03125,
+          "width": 250,
+          "height": 380,
+          "top": 135.03125,
+          "right": 282,
+          "bottom": 515.03125,
+          "left": 32
+        },
+        "scrollWidth": 248
+      },
+      "marketPanel": {
+        "box": {
+          "x": 205,
+          "y": 203.03125,
+          "width": 76,
+          "height": 311,
+          "top": 203.03125,
+          "right": 281,
+          "bottom": 514.03125,
+          "left": 205
+        },
+        "scrollWidth": 210
+      },
+      "search": {
+        "x": 237,
+        "y": 219.03125,
+        "width": 178,
+        "height": 32,
+        "top": 219.03125,
+        "right": 415,
+        "bottom": 251.03125,
+        "left": 237
+      }
+    }
+  ]
+}

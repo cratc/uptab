@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-30",
+  "checks": [
+    "guest: failed note save retains dirty draft across note/window switches; latest save clears obsolete retry and persists after reload",
+    "guest: invalid import is rejected, original pages/items/notes preserved, automatic retry disabled",
+    "guest: localStorage quota failure during replacement import leaves both visible board and persisted data intact",
+    "logged-in: failed note save retains dirty draft across note/window switches; latest save clears obsolete retry and persists after reload",
+    "logged-in: invalid import is rejected, original pages/items/notes preserved, automatic retry disabled",
+    "logged-in: delayed settings response cannot overwrite newer input; final value persists after reload",
+    "logged-in: committed create with lost response blocks queue and repeated submission; reload finds exactly one bookmark",
+    "logged-in: committed import with lost response requires review; queue never replays replacement and reload shows committed data",
+    "logged-in: real cookie expiry preserves unsaved draft and stops authentication failures from looping as network retries"
+  ],
+  "browser": "156.0.8078.4",
+  "status": "passed"
+}

@@ -1,0 +1,40 @@
+{
+  "name": "uptab-nav-frontend",
+  "private": true,
+  "version": "0.4.2",
+  "type": "module",
+  "description": "uptab 书签导航页前端。构建产物输出到 ../assets/dist，站点上不需要 Node。",
+  "scripts": {
+    "dev": "vite",
+    "test": "vitest run",
+    "test:browser": "node ../tests/browser/phase1.mjs",
+    "test:browser:phase2": "node ../tests/browser/phase2.mjs",
+    "test:browser:phase4": "node ../tests/browser/phase4.mjs",
+    "test:browser:wallpaper": "node ../tests/browser/wallpaper-first-paint.mjs",
+    "build": "vite build && node scripts/copy-manifest.mjs",
+    "verify:dist": "node scripts/verify-dist.mjs",
+    "preview": "vite preview",
+    "test:browser:round1": "node ../tests/browser/round1.mjs",
+    "test:browser:round2": "node ../tests/browser/round2.mjs",
+    "test:browser:appearance": "node ../tests/browser/appearance.mjs",
+    "test:browser:mobile": "node ../tests/browser/mobile-layout.mjs",
+    "test:browser:dock-reserve": "node ../tests/browser/dock-reserve.mjs",
+    "test:browser:round3": "node ../tests/browser/round3.mjs",
+    "test:browser:extension": "node ../tests/browser/extension.mjs"
+  },
+  "dependencies": {
+    "@noble/hashes": "^2.4.0",
+    "fflate": "^0.8.3",
+    "htmlparser2": "^12.0.0",
+    "pinyin-pro": "^3.29.5",
+    "vue": "^3.5.43"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.10",
+    "fake-indexeddb": "^6.2.7",
+    "jsdom": "^27.4.0",
+    "playwright": "^1.64.1",
+    "vite": "^8.3.4",
+    "vitest": "^5.0.5"
+  }
+}

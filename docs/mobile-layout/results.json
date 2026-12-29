@@ -1,0 +1,125 @@
+{
+  "date": "2026-10-30",
+  "checks": [
+    {
+      "name": "guest/free: four columns, ordered square bookmarks and contained mixed tiles at 320px",
+      "icon": 62.28
+    },
+    {
+      "name": "guest/free: four columns, ordered square bookmarks and contained mixed tiles at 360px",
+      "icon": 70.065
+    },
+    {
+      "name": "guest/free: four columns, ordered square bookmarks and contained mixed tiles at 390px",
+      "icon": 75.90375
+    },
+    {
+      "name": "guest/free: four columns, ordered square bookmarks and contained mixed tiles at 430px",
+      "icon": 83.68875
+    },
+    {
+      "name": "guest/free: four columns, ordered square bookmarks and contained mixed tiles at 768px",
+      "icon": 103.8
+    },
+    {
+      "name": "guest/free: tapping a bookmark opens its link"
+    },
+    {
+      "name": "guest/free: folder, icon settings and long bottom category list work by touch"
+    },
+    {
+      "name": "guest/free: refresh and portrait/landscape/desktop changes preserve all stored sizes and positions"
+    },
+    {
+      "name": "guest/nowrap: four columns, ordered square bookmarks and contained mixed tiles at 320px",
+      "icon": 62.28
+    },
+    {
+      "name": "guest/nowrap: four columns, ordered square bookmarks and contained mixed tiles at 360px",
+      "icon": 70.065
+    },
+    {
+      "name": "guest/nowrap: four columns, ordered square bookmarks and contained mixed tiles at 390px",
+      "icon": 75.90375
+    },
+    {
+      "name": "guest/nowrap: four columns, ordered square bookmarks and contained mixed tiles at 430px",
+      "icon": 83.68875
+    },
+    {
+      "name": "guest/nowrap: four columns, ordered square bookmarks and contained mixed tiles at 768px",
+      "icon": 103.8
+    },
+    {
+      "name": "guest/nowrap: tapping a bookmark opens its link"
+    },
+    {
+      "name": "guest/nowrap: folder, icon settings and long bottom category list work by touch"
+    },
+    {
+      "name": "guest/nowrap: refresh and portrait/landscape/desktop changes preserve all stored sizes and positions"
+    },
+    {
+      "name": "account/free: four columns, ordered square bookmarks and contained mixed tiles at 320px",
+      "icon": 62.28
+    },
+    {
+      "name": "account/free: four columns, ordered square bookmarks and contained mixed tiles at 360px",
+      "icon": 70.065
+    },
+    {
+      "name": "account/free: four columns, ordered square bookmarks and contained mixed tiles at 390px",
+      "icon": 75.90375
+    },
+    {
+      "name": "account/free: four columns, ordered square bookmarks and contained mixed tiles at 430px",
+      "icon": 83.68875
+    },
+    {
+      "name": "account/free: four columns, ordered square bookmarks and contained mixed tiles at 768px",
+      "icon": 103.8
+    },
+    {
+      "name": "account/free: tapping a bookmark opens its link"
+    },
+    {
+      "name": "account/free: folder, icon settings and long bottom category list work by touch"
+    },
+    {
+      "name": "account/free: refresh and portrait/landscape/desktop changes preserve all stored sizes and positions"
+    },
+    {
+      "name": "account/nowrap: four columns, ordered square bookmarks and contained mixed tiles at 320px",
+      "icon": 62.28
+    },
+    {
+      "name": "account/nowrap: four columns, ordered square bookmarks and contained mixed tiles at 360px",
+      "icon": 70.065
+    },
+    {
+      "name": "account/nowrap: four columns, ordered square bookmarks and contained mixed tiles at 390px",
+      "icon": 75.90375
+    },
+    {
+      "name": "account/nowrap: four columns, ordered square bookmarks and contained mixed tiles at 430px",
+      "icon": 83.68875
+    },
+    {
+      "name": "account/nowrap: four columns, ordered square bookmarks and contained mixed tiles at 768px",
+      "icon": 103.8
+    },
+    {
+      "name": "account/nowrap: tapping a bookmark opens its link"
+    },
+    {
+      "name": "account/nowrap: folder, icon settings and long bottom category list work by touch"
+    },
+    {
+      "name": "account/nowrap: refresh and portrait/landscape/desktop changes preserve all stored sizes and positions"
+    }
+  ],
+  "errors": [],
+  "source": "production bundle with mocked read-only APIs",
+  "realMobileDevice": "not tested",
+  "chromium": "156.0.8078.4"
+}

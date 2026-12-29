@@ -1,0 +1,42 @@
+{
+  "node_modules/pinyin-pro/dist/esm/index.mjs": {
+    "file": "assets/esm-CbHq3zpl.js",
+    "name": "esm",
+    "src": "node_modules/pinyin-pro/dist/esm/index.mjs",
+    "isDynamicEntry": true
+  },
+  "src/fonts/AileronBold.woff2": {
+    "file": "assets/AileronBold-BglbRgMJ.woff2",
+    "src": "src/fonts/AileronBold.woff2"
+  },
+  "src/fonts/CorbenRegular.woff2": {
+    "file": "assets/CorbenRegular-Blbi51Q6.woff2",
+    "src": "src/fonts/CorbenRegular.woff2"
+  },
+  "src/fonts/DSEG7ClassicRegular.woff2": {
+    "file": "assets/DSEG7ClassicRegular-B9amPoxd.woff2",
+    "src": "src/fonts/DSEG7ClassicRegular.woff2"
+  },
+  "src/fonts/FrickRegular.woff2": {
+    "file": "assets/FrickRegular-BvjFDd8p.woff2",
+    "src": "src/fonts/FrickRegular.woff2"
+  },
+  "src/main.js": {
+    "file": "assets/main-C3YDSfa5.js",
+    "name": "main",
+    "src": "src/main.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "node_modules/pinyin-pro/dist/esm/index.mjs"
+    ],
+    "css": [
+      "assets/main-DC4ntXcb.css"
+    ],
+    "assets": [
+      "assets/AileronBold-BglbRgMJ.woff2",
+      "assets/CorbenRegular-Blbi51Q6.woff2",
+      "assets/FrickRegular-BvjFDd8p.woff2",
+      "assets/DSEG7ClassicRegular-B9amPoxd.woff2"
+    ]
+  }
+}

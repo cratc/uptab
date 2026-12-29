@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "bulk_request": {
+    "operation_id": "contract-round1-0001",
+    "expected_revision": 0,
+    "mode": "merge",
+    "duplicate_policy": "skip",
+    "target": {
+      "page_id": 0,
+      "category_id": 0
+    },
+    "data": {
+      "format": "uptab-nav",
+      "schema": 1,
+      "pages": [
+        {
+          "title": "契约页"
+        }
+      ],
+      "items": [
+        {
+          "kind": "bookmark",
+          "zone": "grid",
+          "title": "契约书签",
+          "url": "HTTPS://Example.COM:443/a?x=1#part",
+          "page_index": 0,
+          "parent_index": -1
+        }
+      ],
+      "notes": [],
+      "userlib": {
+        "categories": [
+          {
+            "title": "契约目录",
+            "parent_index": -1
+          }
+        ],
+        "items": [
+          {
+            "title": "契约书签",
+            "url": "HTTPS://Example.COM:443/a?x=1#part",
+            "category_index": 0
+          }
+        ]
+      }
+    }
+  },
+  "expected_counts": {
+    "pages": 1,
+    "items": 1,
+    "notes": 0,
+    "categories": 1,
+    "userlib": 1,
+    "skipped": 0
+  },
+  "normalized_url": "https://example.com/a?x=1#part",
+  "mapping_keys": [
+    "page_map",
+    "item_map",
+    "category_map",
+    "lib_map"
+  ],
+  "scopes": [
+    "desktop",
+    "userlib",
+    "desktop,userlib"
+  ],
+  "receipt_status": "confirmed",
+  "snapshot_limit": 5
+}

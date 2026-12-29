@@ -1,0 +1,2 @@
+export const presets=[{id:'office',label:'办公',sites:[['腾讯文档','https://docs.qq.com'],['飞书','https://www.feishu.cn']]},{id:'study',label:'学习',sites:[['中国大学 MOOC','https://www.icourse163.org'],['可汗学院','https://www.khanacademy.org']]},{id:'dev',label:'开发',sites:[['GitHub','https://github.com'],['MDN','https://developer.mozilla.org/zh-CN/']]}]
+export function presetData(preset){return {format:'uptab-nav',schema:1,pages:[{title:preset.label,icon:'home'}],items:preset.sites.map(([title,url])=>({title,url,kind:'bookmark',zone:'grid',page_index:0,parent_index:-1})),notes:[]}}

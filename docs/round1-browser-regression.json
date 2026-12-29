@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-30",
+  "versions": {
+    "wordpress": "7.1.3",
+    "php": "8.3.36",
+    "mysql": "5.7.44",
+    "node": "22.13.1",
+    "chromium": "156.0.8078.4"
+  },
+  "checks": [
+    "pretty/guest: page create, rename and delete persist after reload",
+    "pretty/guest: custom bookmark creation and editing persist",
+    "pretty/guest: pointer reorder and Dock copy preserve order and original bookmark after reload",
+    "pretty/guest: pointer merge, folder move with children, open and dissolve preserve relationships",
+    "pretty/guest: bookmark delete/undo and export/import round trip preserve saved board",
+    "pretty/guest: offline note save persists locally",
+    "pretty/subscriber: page create, rename and delete persist after reload",
+    "pretty/subscriber: custom bookmark creation and editing persist",
+    "pretty/subscriber: pointer reorder and Dock copy preserve order and original bookmark after reload",
+    "pretty/subscriber: pointer merge, folder move with children, open and dissolve preserve relationships",
+    "pretty/subscriber: bookmark delete/undo and export/import round trip preserve saved board",
+    "pretty/subscriber: real offline failure preserves draft; online retry persists without false success",
+    "pretty: subscriber A → B → A keeps separate data; cross-user read/update/delete and admin settings denied",
+    "pretty: logout restores unchanged guest data; guest writes stayed local",
+    "query/guest: page create, rename and delete persist after reload",
+    "query/guest: custom bookmark creation and editing persist",
+    "query/guest: pointer reorder and Dock copy preserve order and original bookmark after reload",
+    "query/guest: pointer merge, folder move with children, open and dissolve preserve relationships",
+    "query/guest: bookmark delete/undo and export/import round trip preserve saved board",
+    "query/guest: offline note save persists locally",
+    "query/subscriber: page create, rename and delete persist after reload",
+    "query/subscriber: custom bookmark creation and editing persist",
+    "query/subscriber: pointer reorder and Dock copy preserve order and original bookmark after reload",
+    "query/subscriber: pointer merge, folder move with children, open and dissolve preserve relationships",
+    "query/subscriber: bookmark delete/undo and export/import round trip preserve saved board",
+    "query/subscriber: real offline failure preserves draft; online retry persists without false success"
+  ],
+  "routes": [
+    {
+      "address": "pretty",
+      "status": "passed"
+    }
+  ],
+  "status": "failed",
+  "error": "locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.panel .side__item').filter({ hasText: '数据管理' })\u001b[22m\n"
+}

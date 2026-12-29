@@ -1,0 +1,263 @@
+/**
+ * 底栏（Dock）样式 —— 一份文件，三处用。
+ *
+ *   1. 书签页：dock/Dock.vue 用同一套类名，组件里不再写自己的样式；
+ *   2. 全站（已登录）：includes/class-dock.php 按同样的结构输出；
+ *   3. 全站（游客）：同一份脚本渲染同样的标记。
+ *
+ * 所以这里不能引用 styles.css 里的 --ut-* token —— 那些变量只在书签页存在，
+ * 全站页面根本没有。所有尺寸/材质都走 var(--ut-dock-xxx, 兜底值)：
+ * 有注入就用注入的，没有就落在兜底值上，三侧外观因此天然一致。
+ *
+ * 结构分两层是有原因的：外层 .uptab-dock-wrap 管「钉在屏幕哪」，内层 .uptab-dock
+ * 管「底栏本身长什么样」。齿轮挂在外层靠右上角，因为内层有 overflow-x（书签多时
+ * 横向滚），齿轮放里面会被裁掉、还会跟着滚走。
+ */
+
+.uptab-dock-wrap {
+  position: fixed;
+  bottom: var(--ut-dock-bottom, 20px);
+  display: flex;
+  z-index: var(--ut-dock-z, 20);
+}
+
+/*
+ * 必须显式写这条：HTML 的 hidden 属性走 UA 样式的 display:none，
+ * 而上面 `.uptab-dock-wrap{display:flex}` 是作者样式，会把它压掉 ——
+ * 于是 hidden 等于失效，游客那根空容器会一直占着位置。
+ * 游客脚本和窄屏判断都靠 hidden，这条不能少。
+ */
+.uptab-dock-wrap[hidden] {
+  display: none;
+}
+
+/* 三档水平位置。居中靠 transform，左右靠边距。 */
+.uptab-dock-wrap.is-center {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+}
+
+.uptab-dock-wrap.is-left {
+  left: var(--ut-dock-edge, 24px);
+  right: auto;
+}
+
+.uptab-dock-wrap.is-right {
+  right: var(--ut-dock-edge, 24px);
+  left: auto;
+}
+
+.uptab-dock {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--ut-dock-gap, 15px);
+  box-sizing: border-box;
+
+  /* 书签多了不出屏：容器封顶，横向滚。滚动条藏掉，滚轮/触控板照旧能滚。 */
+  max-width: min(92vw, 1200px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  padding: var(--ut-dock-pad, 10px);
+  border: 1px solid var(--ut-dock-line, rgba(255, 255, 255, 0.72));
+  border-radius: var(--ut-dock-radius, 22px);
+
+  /*
+   * 玻璃的「颜色」由注入的 --ut-dock-fill 决定，CSS 不写死白色。
+   * 白 tint 在彩色壁纸上是提亮，看着通透；但页面底色本身已经是最亮的白灰，
+   * 白提亮白等于什么都没发生 —— 所以全站那根改用淡蓝 tint（见 class-dock.php 的 TINTS）。
+   * 默认值留白，只是没注入时的兜底。
+   */
+  background: var(--ut-dock-fill, rgba(255, 255, 255, 0.66));
+  backdrop-filter: blur(var(--ut-dock-blur, 36px)) saturate(var(--ut-dock-sat, 190%))
+    brightness(var(--ut-dock-bright, 1.02));
+  -webkit-backdrop-filter: blur(var(--ut-dock-blur, 36px)) saturate(var(--ut-dock-sat, 190%))
+    brightness(var(--ut-dock-bright, 1.02));
+
+  /*
+   * 液态玻璃的「棱」：外面一圈极淡的暗描边把边界勾出来（白底上全靠它），
+   * 里面顶缘一道亮线、底缘一道弱反光、整圈一层内雾 —— 合起来像一块有厚度的玻璃板。
+   */
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.05),
+    0 12px 34px rgba(0, 0, 0, 0.12),
+    0 2px 7px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 var(--ut-dock-rim, rgba(255, 255, 255, 0.85)),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 0 14px rgba(255, 255, 255, 0.22);
+  transition: background 160ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 160ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/*
+ * 顶部光带：从顶边往下 48% 淡出的一道白色。玻璃的「受光面」，
+ * 少了它整块会平。颜色也按 tint 走，深色玻璃上要弱得多，否则糊成一片白。
+ */
+.uptab-dock::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    var(--ut-dock-shine, rgba(255, 255, 255, 0.45)),
+    rgba(255, 255, 255, 0) 48%
+  );
+}
+
+/* 光带是绝对定位、盖在静态内容之上，图标要抬一层才不被糊 */
+.uptab-dock__item {
+  position: relative;
+  z-index: 1;
+}
+
+/*
+ * 「普通毛玻璃」风格：抽掉棱与光带，只剩模糊 + 白边 + 一团阴影。
+ * 就是加棱之前的样子 —— 留在设置里，想退回去随时能退。
+ */
+.uptab-dock.is-frost {
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+.uptab-dock.is-frost::before {
+  display: none;
+}
+
+.uptab-dock::-webkit-scrollbar {
+  display: none;
+}
+
+/* 拖拽悬停（只有书签页会出现，全站那根没有拖拽） */
+.uptab-dock.is-drop {
+  border-color: rgba(0, 132, 255, 0.5);
+  background: rgba(0, 132, 255, 0.12);
+}
+
+.uptab-dock__item {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: var(--ut-dock-size, 60px);
+  height: var(--ut-dock-size, 60px);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: var(--ut-dock-icon-radius, 12px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 160ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 120ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.uptab-dock__item:hover,
+.uptab-dock__item:focus-visible {
+  background: rgba(120, 120, 128, 0.08);
+  outline: none;
+}
+
+.uptab-dock__item:active {
+  transform: scale(0.97);
+}
+
+.uptab-dock__item.is-dead {
+  filter: grayscale(1);
+  opacity: 0.45;
+  cursor: default;
+}
+
+.uptab-dock__img {
+  width: calc(var(--ut-dock-size, 60px) * 0.565);
+  height: calc(var(--ut-dock-size, 60px) * 0.565);
+  object-fit: contain;
+  -webkit-user-drag: none;
+}
+
+.uptab-dock__glyph {
+  font-size: calc(var(--ut-dock-size, 60px) * 0.413);
+  font-weight: 600;
+  line-height: 1;
+  color: #0084ff;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/*
+ * 底栏左上角的「回首页」钮（只有书签页有）。
+ *
+ * 书签页不套主题头尾，进去就没有回站点的路了；这颗钮补上那条路。
+ * 与右上角齿轮完全镜像：平时透明不占位，鼠标进底栏才淡出；
+ * 触屏没有 hover，用 @media (hover: none) 让它常驻。
+ */
+.uptab-dock__home {
+  position: absolute;
+  top: -11px;
+  left: -11px;
+}
+
+/*
+ * 两颗角标共用一套外观与动效。定位分开写在上下的规则里 ——
+ * 齿轮在右上、首页在左上，尺寸与过渡完全一致，视觉上一对。
+ */
+.uptab-dock__gear,
+.uptab-dock__home {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  color: rgba(60, 60, 67, 0.66);
+  text-decoration: none;
+  opacity: 0;
+  transform: scale(0.86);
+  transition: opacity 160ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 160ms cubic-bezier(0.4, 0, 0.2, 1),
+    color 160ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.uptab-dock__gear {
+  top: -11px;
+  right: -11px;
+}
+
+.uptab-dock-wrap:hover .uptab-dock__gear,
+.uptab-dock-wrap:hover .uptab-dock__home,
+.uptab-dock__gear:focus-visible,
+.uptab-dock__home:focus-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.uptab-dock__gear:hover,
+.uptab-dock__home:hover {
+  color: #1c1c1e;
+}
+
+@media (hover: none) {
+  .uptab-dock__gear,
+  .uptab-dock__home {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+}
+
+/*
+ * 窄屏隐藏的阈值是用户自己设的，写不进静态 CSS：媒体查询的条件不能引用变量。
+ * 登录用户由 class-dock.php 按设置输出一条 @media，游客由那段脚本判 innerWidth，
+ * 书签页由 Dock.vue 里的 matchMedia —— 三条路，同一个阈值。
+ */
+
+:root[data-uptab-theme="dark"] .uptab-dock{--ut-dock-fill:rgba(28,30,38,.78);--ut-dock-line:rgba(255,255,255,.2);--ut-dock-shine:rgba(255,255,255,.12);--ut-dock-rim:rgba(255,255,255,.25)}

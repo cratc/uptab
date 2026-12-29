@@ -1,0 +1,129 @@
+{
+  "empty": {
+    "format": "uptab-nav",
+    "schema": 1,
+    "pages": [
+      {
+        "title": "主页",
+        "icon": "home",
+        "sort_order": 0
+      },
+      {
+        "title": "次页",
+        "icon": "folder",
+        "sort_order": 1
+      }
+    ],
+    "items": [],
+    "notes": []
+  },
+  "bookmark_input": {
+    "kind": "bookmark",
+    "source": "private",
+    "title": "  <b>书签 A</b>  ",
+    "url": "https://example.org/a",
+    "icon": "https://example.org/icon.png",
+    "w": 4,
+    "h": 2,
+    "pos_x": -1,
+    "pos_y": -1,
+    "payload": {
+      "mode": "upload",
+      "glyph": "字母丙",
+      "color": "#123abc",
+      "margin": 37,
+      "desc": " <b>说明</b> "
+    }
+  },
+  "bookmark_expected": {
+    "zone": "grid",
+    "kind": "bookmark",
+    "source": "private",
+    "site_id": 0,
+    "title": "书签 A",
+    "url": "https://example.org/a",
+    "icon": "https://example.org/icon.png",
+    "w": 4,
+    "h": 2,
+    "pos_x": -1,
+    "pos_y": -1,
+    "sort_order": 0,
+    "payload": {
+      "mode": "upload",
+      "glyph": "字母",
+      "color": "#123abc",
+      "margin": 37,
+      "desc": "说明"
+    },
+    "desc": "",
+    "dead": false
+  },
+  "widget_input": {
+    "kind": "widget",
+    "title": "笔记本",
+    "w": 2,
+    "h": 2,
+    "payload": {
+      "widget_type": " NoTe ",
+      "config": {
+        "VIEW": " <b>note</b> ",
+        "pin": true,
+        "scale": 1.5,
+        "nested": {
+          "discard": true
+        }
+      }
+    }
+  },
+  "widget_payload": {
+    "widget_type": "note",
+    "config": {
+      "view": "note",
+      "pin": true,
+      "scale": 1.5
+    }
+  },
+  "folder_payload": {
+    "mode": "icon",
+    "glyph": "",
+    "color": "",
+    "margin": 0,
+    "desc": ""
+  },
+  "note_input": {
+    "type": "todo",
+    "title": " <b>测试</b> ",
+    "content": " \r\n第一行\r第二行\u0000 \r\n"
+  },
+  "note_expected": {
+    "title": "测试",
+    "content": "第一行\n第二行",
+    "type": "todo",
+    "checked": false,
+    "sort_order": 0,
+    "category": "",
+    "due_date": "",
+    "archived": false
+  },
+  "settings_input": {
+    "icon_size": "90.8",
+    "clock_time": "0",
+    "search_engine": true,
+    "unknown": "ignored"
+  },
+  "settings_expected": {
+    "icon_size": 90,
+    "clock_time": false,
+    "search_engine": "1"
+  },
+  "scenarios": [
+    "空墙导入后 items/dock/notes 均为空，刷新不重新铺预设",
+    "字段规范化后创建、读取和再次导出保持一致，空组件配置保持对象形状",
+    "同页两枚顶层书签合成文件夹，子项排序从 0 开始",
+    "文件夹换页带走子项，移出最后一项自动删除空文件夹",
+    "解散文件夹后子项占据原文件夹位置，所有受影响分组连续排序",
+    "Dock 仅接收书签，创建和移动均遵守同一上限",
+    "笔记只属于 note 组件，删除恢复保留正文、勾选与顺序",
+    "所有创建及恢复路径遵守磁贴、文件夹、组件和笔记上限"
+  ]
+}

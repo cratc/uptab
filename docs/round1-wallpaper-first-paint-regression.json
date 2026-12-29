@@ -1,0 +1,93 @@
+{
+  "date": "2026-10-30",
+  "versions": {
+    "wordpress": "7.1.3",
+    "php": "8.3.36",
+    "mysql": "5.7.44",
+    "node": "22.13.1",
+    "chromium": "156.0.8078.4"
+  },
+  "checks": [
+    {
+      "label": "guest: saved wallpaper appears while the application script is blocked",
+      "state": "custom",
+      "image": "linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3)), url(\"http://uptab.test:8898/_uptab_wallpaper.svg\")",
+      "filter": "brightness(0.75) blur(8px)",
+      "defaultImage": "none",
+      "mountBackground": "none",
+      "wallBackground": null,
+      "bootPlaceholder": true,
+      "desktopReady": false,
+      "states": [
+        "pending",
+        "custom"
+      ]
+    },
+    {
+      "label": "guest: Vue mounting preserves the wallpaper while bootstrap is blocked"
+    },
+    {
+      "label": "guest: initialized desktop preserves the same image and filters"
+    },
+    {
+      "label": "guest: restoring the default is persisted across reload"
+    },
+    {
+      "label": "local: saved wallpaper appears while the application script is blocked",
+      "state": "custom",
+      "image": "linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3)), url(\"blob:http://uptab.test:8898/66639f62-1004-43db-ba0f-6cc061273cfd\")",
+      "filter": "brightness(0.75) blur(8px)",
+      "defaultImage": "none",
+      "mountBackground": "none",
+      "wallBackground": null,
+      "bootPlaceholder": true,
+      "desktopReady": false,
+      "states": [
+        "pending",
+        "custom"
+      ]
+    },
+    {
+      "label": "local: Vue mounting preserves the wallpaper while bootstrap is blocked"
+    },
+    {
+      "label": "local: initialized desktop preserves the same image and filters"
+    },
+    {
+      "label": "local: restoring the default is persisted across reload"
+    },
+    {
+      "label": "account: saved wallpaper appears while the application script is blocked",
+      "state": "custom",
+      "image": "linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3)), url(\"http://uptab.test:8898/_uptab_wallpaper.svg\")",
+      "filter": "brightness(0.75) blur(8px)",
+      "defaultImage": "none",
+      "mountBackground": "none",
+      "wallBackground": null,
+      "bootPlaceholder": true,
+      "desktopReady": false,
+      "states": [
+        "pending",
+        "custom"
+      ]
+    },
+    {
+      "label": "account: Vue mounting preserves the wallpaper while bootstrap is blocked"
+    },
+    {
+      "label": "account: initialized desktop preserves the same image and filters"
+    },
+    {
+      "label": "account: restoring the default is persisted across reload"
+    },
+    {
+      "label": "missing-local: unavailable wallpaper falls back and the desktop remains usable"
+    },
+    {
+      "label": "broken-image: unavailable wallpaper falls back and the desktop remains usable"
+    },
+    {
+      "label": "no uncaught browser errors"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "uptab/uptab-nav",
+  "description": "Development tests for the uptab-nav WordPress plugin",
+  "type": "wordpress-plugin",
+  "require-dev": {
+    "phpunit/phpunit": "^9.6",
+    "yoast/phpunit-polyfills": "^2.0"
+  },
+  "scripts": {
+    "test:integration": "@php vendor/phpunit/phpunit/phpunit -c tests/phpunit/phpunit.xml.dist"
+  },
+  "config": {
+    "allow-plugins": false,
+    "platform": {
+      "php": "7.4.0"
+    },
+    "sort-packages": true
+  }
+}

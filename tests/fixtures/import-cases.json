@@ -1,0 +1,22 @@
+[
+  { "name": "missing format", "path": "format", "remove": true, "code": "uptab_import_format" },
+  { "name": "wrong format", "path": "format", "value": "another-app", "code": "uptab_import_format" },
+  { "name": "missing schema", "path": "schema", "remove": true, "code": "uptab_import_schema" },
+  { "name": "future schema", "path": "schema", "value": 2, "code": "uptab_import_schema" },
+  { "name": "items are not a list", "path": "items", "value": { "broken": {} }, "code": "uptab_import_shape" },
+  { "name": "invalid page row", "path": "pages.0", "value": null, "code": "uptab_import_shape" },
+  { "name": "invalid item row", "path": "items.0", "value": "broken", "code": "uptab_import_shape" },
+  { "name": "invalid note row", "path": "notes.0", "value": false, "code": "uptab_import_shape" },
+  { "name": "missing page reference", "path": "items.1.page_index", "value": 9, "code": "uptab_import_reference" },
+  { "name": "fractional page reference", "path": "items.1.page_index", "value": 0.5, "code": "uptab_import_reference" },
+  { "name": "missing parent", "path": "items.1.parent_index", "value": 999, "code": "uptab_import_reference" },
+  { "name": "self parent", "path": "items.1.parent_index", "value": 1, "code": "uptab_import_reference" },
+  { "name": "nested or cyclic folder", "path": "items.0.parent_index", "value": 0, "code": "uptab_import_reference" },
+  { "name": "nonfolder parent", "path": "items.1.parent_index", "value": 2, "code": "uptab_import_reference" },
+  { "name": "parent on another page", "path": "items.1.page_index", "value": 1, "code": "uptab_import_reference" },
+  { "name": "widget in folder", "path": "items.2.parent_index", "value": 0, "code": "uptab_import_reference" },
+  { "name": "folder in dock", "path": "items.0.zone", "value": "dock", "code": "uptab_import_reference" },
+  { "name": "missing note owner", "path": "notes.0.item_index", "value": 999, "code": "uptab_import_reference" },
+  { "name": "note on bookmark", "path": "notes.0.item_index", "value": 1, "code": "uptab_import_reference" },
+  { "name": "widget without type", "path": "items.2.payload", "value": {}, "code": "uptab_import_reference" }
+]

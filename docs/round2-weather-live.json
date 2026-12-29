@@ -1,0 +1,20 @@
+{
+    "checked_at": "2026-10-30T07:13:22+00:00",
+    "adapter": "WordPress REST -> Open-Meteo real HTTP",
+    "commercial": "Not tested: paid API key not configured",
+    "city": {
+        "http": 200,
+        "ok": true,
+        "cities": 8,
+        "message": ""
+    },
+    "forecast": {
+        "http": 200,
+        "ok": true,
+        "status": "fresh",
+        "source": "https:\/\/open-meteo.com\/",
+        "updated": "2026-10-30T07:13:25+00:00",
+        "message": ""
+    },
+    "passed": true
+}

@@ -1,0 +1,35 @@
+uptab 导航 —— 时钟内置字体来源与授权
+=====================================
+
+本目录下四个 woff2 只服务于「设置 → 时间设置 → 时间字体」这一个选项，
+不用于页面其他任何位置。
+
+AileronBold.woff2
+  字体：Aileron Bold
+  作者：Sora Sagano（dot colon）
+  授权：CC0 1.0 通用（公共领域）
+  说明：原作者已放弃全部著作权，可自由复制、修改、分发、商用。
+  来源：https://www.dotcolon.net/font/aileron
+
+CorbenRegular.woff2
+  字体：Corben Regular
+  作者：Vernon Adams
+  授权：SIL Open Font License 1.1
+  说明：可自由使用、修改、随软件一起打包分发；字体本身不得单独售卖。
+  来源：https://fonts.google.com/specimen/Corben
+
+FrickRegular.woff2
+  字体：Frick 0.3 Regular
+  作者：Dennis Grauel
+  授权：SIL Open Font License 1.1
+  说明：同 OFL 1.1 条款。
+  来源：https://www.deefont.com/frick-font/
+
+DSEG7ClassicRegular.woff2
+  字体：DSEG7 Classic Regular
+  作者：keshikan（けしのみ工房）
+  授权：SIL Open Font License 1.1
+  说明：同 OFL 1.1 条款。原作者明确允许随程序打包、可商用。
+  来源：https://www.keshikan.net/fonts-e.html
+
+SIL OFL 1.1 全文：https://openfontlicense.org/open-font-license-official-text/

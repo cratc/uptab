@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-30",
+  "php": "8.3.36",
+  "phpChecks": [
+    "Backend default does not reserve footer height",
+    "Account saved choice preserved: missing",
+    "Account CSS only reserves when enabled: missing",
+    "Account saved choice preserved: off",
+    "Account CSS only reserves when enabled: off",
+    "Account saved choice preserved: on",
+    "Account CSS only reserves when enabled: on",
+    "Missing PHP settings do not reserve height",
+    "Guest-rendered default is off"
+  ],
+  "checks": [
+    "guest/fresh: preserves existing footer spacing; enabled height and 767/768px visibility agree",
+    "guest/missing: preserves existing footer spacing; enabled height and 767/768px visibility agree",
+    "guest/off: preserves existing footer spacing; enabled height and 767/768px visibility agree",
+    "guest/on: preserves existing footer spacing; enabled height and 767/768px visibility agree",
+    "guest/global-off: preserves existing footer spacing; enabled height and 767/768px visibility agree",
+    "account/missing: preserves existing footer spacing; enabled height and 767/768px visibility agree",
+    "account/off: preserves existing footer spacing; enabled height and 767/768px visibility agree",
+    "account/on: preserves existing footer spacing; enabled height and 767/768px visibility agree"
+  ],
+  "errors": [],
+  "source": "production PHP methods and guest script with isolated settings fixtures",
+  "chromium": "156.0.8078.4"
+}

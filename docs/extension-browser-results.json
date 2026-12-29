@@ -1,0 +1,151 @@
+{
+  "date": "2026-10-30",
+  "checks": [
+    {
+      "name": "Chrome: unpacked production manifest loads and unconfigured newtab offers settings",
+      "status": "passed"
+    },
+    {
+      "name": "Chrome: options save grants only the configured origin",
+      "status": "passed"
+    },
+    {
+      "name": "Chrome: real newtab override redirects to configured navigation",
+      "status": "passed"
+    },
+    {
+      "name": "Chrome pretty: toolbar passes only a random ID and prefill requires confirmation",
+      "status": "passed"
+    },
+    {
+      "name": "Chrome pretty: a different tab on the same navigation cannot claim the intent",
+      "status": "passed"
+    },
+    {
+      "name": "Chrome pretty: expired intent cannot be read even from its bound tab",
+      "status": "passed"
+    },
+    {
+      "name": "Chrome pretty: nonconfigured origin has no bridge injection permission",
+      "status": "passed"
+    },
+    {
+      "name": "Chrome pretty: guest saves only to the selected location",
+      "status": "passed"
+    },
+    {
+      "name": "Chrome query: toolbar passes only a random ID and prefill requires confirmation",
+      "status": "passed"
+    },
+    {
+      "name": "Chrome query: a different tab on the same navigation cannot claim the intent",
+      "status": "passed"
+    },
+    {
+      "name": "Chrome query: expired intent cannot be read even from its bound tab",
+      "status": "passed"
+    },
+    {
+      "name": "Chrome query: nonconfigured origin has no bridge injection permission",
+      "status": "passed"
+    },
+    {
+      "name": "Chrome query: lost commit response survives refresh and receipt lookup avoids repeat creation",
+      "status": "passed"
+    },
+    {
+      "name": "Chrome query: account saves only to the selected location",
+      "status": "passed"
+    },
+    {
+      "name": "Edge: unpacked production manifest loads and unconfigured newtab offers settings",
+      "status": "passed"
+    },
+    {
+      "name": "Edge: options save grants only the configured origin",
+      "status": "passed"
+    },
+    {
+      "name": "Edge: real newtab override redirects to configured navigation",
+      "status": "passed"
+    },
+    {
+      "name": "Edge pretty: toolbar passes only a random ID and prefill requires confirmation",
+      "status": "passed"
+    },
+    {
+      "name": "Edge pretty: a different tab on the same navigation cannot claim the intent",
+      "status": "passed"
+    },
+    {
+      "name": "Edge pretty: expired intent cannot be read even from its bound tab",
+      "status": "passed"
+    },
+    {
+      "name": "Edge pretty: nonconfigured origin has no bridge injection permission",
+      "status": "passed"
+    },
+    {
+      "name": "Edge pretty: guest saves only to the selected location",
+      "status": "passed"
+    },
+    {
+      "name": "Edge query: toolbar passes only a random ID and prefill requires confirmation",
+      "status": "passed"
+    },
+    {
+      "name": "Edge query: a different tab on the same navigation cannot claim the intent",
+      "status": "passed"
+    },
+    {
+      "name": "Edge query: expired intent cannot be read even from its bound tab",
+      "status": "passed"
+    },
+    {
+      "name": "Edge query: nonconfigured origin has no bridge injection permission",
+      "status": "passed"
+    },
+    {
+      "name": "Edge query: lost commit response survives refresh and receipt lookup avoids repeat creation",
+      "status": "passed"
+    },
+    {
+      "name": "Edge query: account saves only to the selected location",
+      "status": "passed"
+    }
+  ],
+  "browsers": [
+    {
+      "name": "Chrome",
+      "version": "156.0.8078.49",
+      "permissions": {
+        "origins": [
+          "http://uptab.test:8898/*"
+        ],
+        "permissions": [
+          "activeTab",
+          "storage",
+          "newTabPageOverride",
+          "scripting"
+        ]
+      }
+    },
+    {
+      "name": "Edge",
+      "version": "151.0.4129.101",
+      "permissions": {
+        "origins": [
+          "http://uptab.test:8898/*"
+        ],
+        "permissions": [
+          "activeTab",
+          "storage",
+          "newTabPageOverride",
+          "scripting"
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "permissionPrompt": "Native optional permission prompt not automated; an exact host grant is seeded through the test browser developerPrivate API, then the production options page is used."
+}

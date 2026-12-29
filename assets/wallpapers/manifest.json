@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "uptab-abstract-001",
+      "title": "深海流线",
+      "category": "abstract",
+      "full": "full/abstract-001.webp",
+      "thumb": "thumbs/abstract-001.webp",
+      "width": 2560,
+      "height": 1440,
+      "license": "CC0-1.0",
+      "credit": "uptab 原创程序绘制 · 2026-10-30"
+    },
+    {
+      "id": "uptab-abstract-002",
+      "title": "暮色绸缎",
+      "category": "abstract",
+      "full": "full/abstract-002.webp",
+      "thumb": "thumbs/abstract-002.webp",
+      "width": 2560,
+      "height": 1440,
+      "license": "CC0-1.0",
+      "credit": "uptab 原创程序绘制 · 2026-10-30"
+    },
+    {
+      "id": "uptab-abstract-003",
+      "title": "青绿回响",
+      "category": "abstract",
+      "full": "full/abstract-003.webp",
+      "thumb": "thumbs/abstract-003.webp",
+      "width": 2560,
+      "height": 1440,
+      "license": "CC0-1.0",
+      "credit": "uptab 原创程序绘制 · 2026-10-30"
+    },
+    {
+      "id": "uptab-nature-001",
+      "title": "远山晨雾",
+      "category": "nature",
+      "full": "full/nature-001.webp",
+      "thumb": "thumbs/nature-001.webp",
+      "width": 2560,
+      "height": 1440,
+      "license": "CC0-1.0",
+      "credit": "uptab 原创程序绘制 · 2026-10-30"
+    },
+    {
+      "id": "uptab-nature-002",
+      "title": "海湾微光",
+      "category": "nature",
+      "full": "full/nature-002.webp",
+      "thumb": "thumbs/nature-002.webp",
+      "width": 2560,
+      "height": 1440,
+      "license": "CC0-1.0",
+      "credit": "uptab 原创程序绘制 · 2026-10-30"
+    },
+    {
+      "id": "uptab-nature-003",
+      "title": "沙丘落日",
+      "category": "nature",
+      "full": "full/nature-003.webp",
+      "thumb": "thumbs/nature-003.webp",
+      "width": 2560,
+      "height": 1440,
+      "license": "CC0-1.0",
+      "credit": "uptab 原创程序绘制 · 2026-10-30"
+    },
+    {
+      "id": "uptab-city-001",
+      "title": "蓝调夜城",
+      "category": "city",
+      "full": "full/city-001.webp",
+      "thumb": "thumbs/city-001.webp",
+      "width": 2560,
+      "height": 1440,
+      "license": "CC0-1.0",
+      "credit": "uptab 原创程序绘制 · 2026-10-30"
+    },
+    {
+      "id": "uptab-city-002",
+      "title": "城市晚霞",
+      "category": "city",
+      "full": "full/city-002.webp",
+      "thumb": "thumbs/city-002.webp",
+      "width": 2560,
+      "height": 1440,
+      "license": "CC0-1.0",
+      "credit": "uptab 原创程序绘制 · 2026-10-30"
+    },
+    {
+      "id": "uptab-city-003",
+      "title": "雨后街影",
+      "category": "city",
+      "full": "full/city-003.webp",
+      "thumb": "thumbs/city-003.webp",
+      "width": 2560,
+      "height": 1440,
+      "license": "CC0-1.0",
+      "credit": "uptab 原创程序绘制 · 2026-10-30"
+    },
+    {
+      "id": "uptab-minimal-001",
+      "title": "暖纸留白",
+      "category": "minimal",
+      "full": "full/minimal-001.webp",
+      "thumb": "thumbs/minimal-001.webp",
+      "width": 2560,
+      "height": 1440,
+      "license": "CC0-1.0",
+      "credit": "uptab 原创程序绘制 · 2026-10-30"
+    },
+    {
+      "id": "uptab-minimal-002",
+      "title": "静夜圆弧",
+      "category": "minimal",
+      "full": "full/minimal-002.webp",
+      "thumb": "thumbs/minimal-002.webp",
+      "width": 2560,
+      "height": 1440,
+      "license": "CC0-1.0",
+      "credit": "uptab 原创程序绘制 · 2026-10-30"
+    },
+    {
+      "id": "uptab-minimal-003",
+      "title": "苔色几何",
+      "category": "minimal",
+      "full": "full/minimal-003.webp",
+      "thumb": "thumbs/minimal-003.webp",
+      "width": 2560,
+      "height": 1440,
+      "license": "CC0-1.0",
+      "credit": "uptab 原创程序绘制 · 2026-10-30"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-30",
+  "version": "0.4.0",
+  "server_installation": "BaoTa extraction; user changed owner root to www",
+  "server_reinstallation_test": "not performed",
+  "archives": {
+    "uptab-nav-0.4.0.zip": {
+      "permissions": {
+        "files": "0644",
+        "directories": "0755",
+        "directory_entries": 12
+      },
+      "verified_entries": 98,
+      "sha256": "f88ba658ab5773a04f6f1aaa2ecd78136a23c4180a23b4fa78acc9d7bbf6afd0"
+    },
+    "uptab-nav-extension-0.4.0.zip": {
+      "permissions": {
+        "files": "0644",
+        "directories": "0755",
+        "directory_entries": 2
+      },
+      "verified_entries": 17,
+      "sha256": "fc499fa03266cf476735b333b36fef99aca1fb848e9211e983356d8f62ab2d60"
+    }
+  },
+  "before": {
+    "entry_mode": "0o600",
+    "creator": 0,
+    "rejected_by_new_verifier": true,
+    "reason": "Non-Unix ZIP attributes: uptab-nav/assets/dist/.vite/manifest.json"
+  }
+}

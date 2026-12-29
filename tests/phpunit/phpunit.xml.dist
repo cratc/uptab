@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<phpunit bootstrap="bootstrap.php" colors="true" failOnWarning="true" failOnRisky="true">
+  <testsuites>
+    <testsuite name="uptab-nav integration">
+      <directory prefix="test-" suffix=".php">.</directory>
+    </testsuite>
+  </testsuites>
+</phpunit>

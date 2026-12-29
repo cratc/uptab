@@ -1,0 +1,214 @@
+/**
+ * 全局：变量、复位、滚动条。
+ *
+ * 墙面的品牌变量在 :root 给一份兜底，运行时的那份由 store 的
+ * cssVars 注入到根元素上（会覆盖这里）。
+ */
+
+@import '../../assets/wallpaper.css';
+.daily-tile{height:100%;width:100%;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;overflow:hidden;color:var(--ut-ink);background:var(--ut-glass-strong);border-radius:inherit}.daily-tile b{font-size:clamp(22px,3vw,42px);font-variant-numeric:tabular-nums}.daily-tile small{font-size:10px;max-width:100%;overflow-wrap:anywhere}.daily-tile button,.daily-window button{background:var(--ut-fill);padding:6px 9px;border-radius:8px;color:var(--ut-ink)}.daily-mask{position:fixed;inset:0;z-index:88;background:var(--ut-scrim);display:grid;place-items:center;padding:16px}.daily-window{background:var(--ut-panel-solid);color:var(--ut-ink);width:min(650px,100%);max-height:90dvh;overflow:auto;padding:18px;border-radius:20px}.daily-window header{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:16px 0}.calendar-days button{min-height:52px;font-size:14px}.calendar-days small{display:block;font-size:10px;overflow:hidden}.calendar-days .is-other{opacity:.45}.calendar-days .is-chosen{outline:2px solid var(--ut-accent)}
+
+:root {
+  /* 浅色玻璃（iOS 语言）。命名沿用旧的 --ut-* 名，只换值，避免全站改引用。 */
+
+  /* 文字：主字近黑；次级给到 0.75（0.6 在白底上对比度不足 4.5:1，小字看不清） */
+  --ut-ink: #1c1c1e;
+  --ut-ink-dim: rgba(60, 60, 67, 0.75);
+  --ut-ink-3: rgba(60, 60, 67, 0.45);
+  --ut-ink-on-accent: #ffffff;
+  /* 磁贴名称压在壁纸上，单独给一组，方便跟着白色光晕走 */
+  --ut-label-ink: #1c1c1e;
+  --ut-label-shadow: 0 1px 2px rgba(255, 255, 255, 0.9), 0 0 8px rgba(255, 255, 255, 0.7);
+
+  /* 分隔线 / 描边 */
+  --ut-line: rgba(60, 60, 67, 0.16);
+  --ut-line-strong: rgba(60, 60, 67, 0.29);
+  --ut-hairline: rgba(0, 0, 0, 0.06);
+
+  /* 底 / 层级 */
+  --ut-bg-0: #f2f2f7;
+  --ut-bg-1: #ffffff;
+  --ut-panel-solid: #ffffff;
+  --ut-fill: rgba(120, 120, 128, 0.12);
+  --ut-fill-2: rgba(120, 120, 128, 0.16);
+  --ut-fill-3: rgba(120, 120, 128, 0.08);
+  --ut-fill-press: rgba(120, 120, 128, 0.22);
+
+  /* 玻璃材质：浮层专用 */
+  --ut-glass: rgba(255, 255, 255, 0.72);
+  --ut-glass-strong: rgba(255, 255, 255, 0.86);
+  --ut-glass-thin: rgba(255, 255, 255, 0.55);
+  --ut-glass-blur: 20px;
+  --ut-glass-saturate: 180%;
+  --ut-glass-line: rgba(255, 255, 255, 0.65);
+
+  /* 强调 / 语义色 */
+  --ut-accent: #0084ff;
+  --ut-accent-press: #0071db;
+  --ut-accent-weak: rgba(0, 132, 255, 0.12);
+  --ut-accent-line: rgba(0, 132, 255, 0.5);
+  /* 兼容别名：旧的「主色」一律跟随强调蓝 */
+  --ut-primary: #0084ff;
+  --ut-danger: #ff3b30;
+  --ut-danger-weak: rgba(255, 59, 48, 0.12);
+
+  /* 遮罩：iOS 弹窗背景很轻 */
+  --ut-scrim: rgba(0, 0, 0, 0.28);
+  --ut-scrim-blur: 8px;
+
+  /* 圆角档位 */
+  --ut-radius-sm: 8px;
+  --ut-radius-md: 12px;
+  --ut-radius-lg: 16px;
+  --ut-radius-xl: 22px;
+  --ut-radius-pill: 999px;
+
+  /* 阴影：iOS 柔和 */
+  --ut-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --ut-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
+  --ut-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
+  --ut-shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.12);
+
+  /* 动效 */
+  --ut-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ut-dur-fast: 120ms;
+  --ut-dur: 160ms;
+  --ut-dur-slow: 200ms;
+  --ut-press: 0.97;
+
+  /* 图标设置默认值，运行时被覆盖 */
+  --ut-icon-size: 81px;
+  --ut-icon-radius: 15px;
+  --ut-icon-opacity: 1;
+  --ut-gap-row: 45px;
+  --ut-gap-col: 45px;
+  --ut-label-size: 14px;
+  --ut-spread-width: 81%;
+  --ut-search-gap: 8px;
+  --ut-smooth: 1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body.uptab-shell {
+  background: var(--ut-bg-0);
+  color: var(--ut-ink);
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* 拖拽期间全局禁选，光标给个抓取态 */
+body.ut-dragging {
+  cursor: grabbing;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input {
+  font: inherit;
+  color: inherit;
+}
+
+/*
+ * 图片一律不参与浏览器原生拖拽。
+ *
+ * <img> 默认就是 HTML5 可拖元素，按住磁贴上的图标往下拖时，浏览器会抢先
+ * 启动「拖图片」，自己写的那套指针拖拽就断了 —— 表现出来就是「拖不动，
+ * 或者拖起来的是图片、不是磁贴」。禁掉之后，拖拽永远从磁贴本身发起。
+ */
+img {
+  -webkit-user-drag: none;
+}
+
+/* 细滚动条，面板内部滚动用 */
+.ut-scroll {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(60, 60, 67, 0.22) transparent;
+}
+
+.ut-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.ut-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(60, 60, 67, 0.25);
+}
+
+.ut-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------------------------------------------------------------
+ * 时钟可选的内置字体。
+ *
+ * 这四款只给「时间字体」这一个设置项用（store.js 的 CLOCK_FONTS 里对应
+ * aileron / corben / frick / dseg 四个键），别处没人引用。
+ * 授权都是能随程序打包、能网页嵌入的：
+ *   Aileron   Sora Sagano          CC0 1.0 公共领域
+ *   Corben    vernon adams         SIL OFL 1.1
+ *   Frick     Dennis Grauel        SIL OFL 1.1
+ *   DSEG7     keshikan             SIL OFL 1.1
+ * 就一个可用字重，所以 font-weight 统一声明成 400；时钟那边写着 200，
+ * 浏览器会就近落到这一份，不会去合成更细的字形。
+ * 文件本体是 woff2，由 Vite 打包时哈希后放进 assets/dist/assets/。
+ * --------------------------------------------------------------- */
+@font-face {
+  font-family: "uptab Aileron";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/AileronBold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "uptab Corben";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/CorbenRegular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "uptab Frick";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/FrickRegular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "uptab DSEG7";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/DSEG7ClassicRegular.woff2") format("woff2");
+}
+
+.touch-more{display:none;position:absolute;right:-4px;top:-5px;z-index:6;border-radius:10px;width:30px;height:30px;background:var(--ut-panel-solid);color:var(--ut-ink);border:1px solid var(--ut-line);line-height:1;font-size:20px;cursor:pointer}.tile:focus-within>.touch-more,.folder:focus-within>.touch-more,.wtile:focus-within>.touch-more,.tabs__item:focus-within>.touch-more{display:block}.wtile{position:relative}@media(pointer:coarse),(max-width:768px){.touch-more{display:block}.tile,.folder,.wtile{touch-action:pan-y}.tabs__item .touch-more{right:0;top:0;width:24px;height:24px}input,textarea,select{font-size:16px!important}}
+
+:root[data-uptab-theme="dark"]{--ut-ink:#f5f5f7;--ut-ink-dim:#bfc0c8;--ut-ink-3:#93949e;--ut-label-ink:#f5f5f7;--ut-label-shadow:0 1px 3px #000;--ut-line:rgba(255,255,255,.18);--ut-line-strong:rgba(255,255,255,.28);--ut-bg-0:#16171d;--ut-bg-1:#24252c;--ut-panel-solid:#24252c;--ut-glass:rgba(30,32,40,.82);--ut-glass-strong:rgba(30,32,40,.94);--ut-glass-thin:rgba(30,32,40,.68);--ut-glass-line:rgba(255,255,255,.2);--ut-fill:rgba(190,190,200,.13);--ut-fill-press:rgba(190,190,200,.25);--ut-scrim:rgba(0,0,0,.55)}
+:root[data-uptab-theme="dark"] .clock{color:var(--ut-ink)}
+:root[data-uptab-minimal="true"] .grid,:root[data-uptab-minimal="true"] .pages,:root[data-uptab-minimal="true"] .uptab-dock-wrap,:root[data-uptab-minimal="true"] .page-tabs{display:none!important}
+
+:root[data-uptab-minimal="true"] .grid-wrap,:root[data-uptab-minimal="true"] .tabs,:root[data-uptab-minimal="true"] .page-bar{display:none!important}

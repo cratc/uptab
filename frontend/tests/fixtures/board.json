@@ -1,0 +1,21 @@
+{
+  "format": "uptab-nav",
+  "schema": 1,
+  "pages": [
+    { "title": "工作", "icon": "briefcase", "sort_order": 0 },
+    { "title": "生活", "icon": "home", "sort_order": 1 }
+  ],
+  "items": [
+    { "page_index": 0, "parent_index": -1, "zone": "grid", "kind": "folder", "source": "private", "title": "资料", "sort_order": 0 },
+    { "page_index": 0, "parent_index": 0, "zone": "grid", "kind": "bookmark", "source": "private", "title": "手册", "url": "https://example.org/docs", "sort_order": 0 },
+    { "page_index": 0, "parent_index": -1, "zone": "grid", "kind": "widget", "source": "private", "title": "项目笔记", "w": 2, "h": 2, "pos_x": 2, "pos_y": 1, "sort_order": 1, "payload": { "widget_type": "note", "config": { "view": "note" } } },
+    { "page_index": 1, "parent_index": -1, "zone": "grid", "kind": "bookmark", "source": "private", "title": "阅读", "url": "https://example.org/read", "sort_order": 0 },
+    { "page_index": 1, "parent_index": -1, "zone": "grid", "kind": "widget", "source": "private", "title": "生活待办", "w": 2, "h": 2, "sort_order": 1, "payload": { "widget_type": "note", "config": { "view": "todo" } } },
+    { "page_index": 0, "parent_index": -1, "zone": "dock", "kind": "bookmark", "source": "private", "title": "快捷入口", "url": "https://example.org/", "sort_order": 0 }
+  ],
+  "notes": [
+    { "item_index": 2, "title": "项目说明", "content": "第一行正文\n\n- 保留 Markdown 与中文", "type": "note", "checked": false, "sort_order": 0 },
+    { "item_index": 2, "title": "已完成", "content": "待办详情", "type": "todo", "checked": true, "sort_order": 1 },
+    { "item_index": 4, "title": "采购", "content": "牛奶和面包", "type": "todo", "checked": true, "sort_order": 0 }
+  ]
+}

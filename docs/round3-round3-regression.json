@@ -1,0 +1,109 @@
+{
+  "date": "2026-10-30",
+  "versions": {
+    "wordpress": "7.1.3",
+    "php": "8.3.36",
+    "mysql": "5.7.44",
+    "chromium": "156.0.8078.4"
+  },
+  "checks": [
+    {
+      "name": "pretty: concrete field search, highlight and persisted change",
+      "status": "passed"
+    },
+    {
+      "name": "pretty: single field reset uses existing defaults",
+      "status": "passed"
+    },
+    {
+      "name": "pretty: import search locates the real file operation",
+      "status": "passed"
+    },
+    {
+      "name": "pretty: fresh guest has 12 shipped images, lazy thumbnails and category filters without external network",
+      "status": "passed"
+    },
+    {
+      "name": "pretty: builtin favorite, stable reference, application and actual downloaded bytes",
+      "status": "passed"
+    },
+    {
+      "name": "pretty: builtin first paint completes while Vue entry is blocked",
+      "status": "passed"
+    },
+    {
+      "name": "pretty: group reset preserves desktop and current image",
+      "status": "passed"
+    },
+    {
+      "name": "pretty: usable settings layout at 390px",
+      "status": "passed"
+    },
+    {
+      "name": "pretty: usable settings layout at 768px",
+      "status": "passed"
+    },
+    {
+      "name": "pretty: usable settings layout at 1366px",
+      "status": "passed"
+    },
+    {
+      "name": "pretty: usable settings layout at 1440px",
+      "status": "passed"
+    },
+    {
+      "name": "pretty: authenticated builtin selection survives reload and upgrade",
+      "status": "passed"
+    },
+    {
+      "name": "query: concrete field search, highlight and persisted change",
+      "status": "passed"
+    },
+    {
+      "name": "query: single field reset uses existing defaults",
+      "status": "passed"
+    },
+    {
+      "name": "query: import search locates the real file operation",
+      "status": "passed"
+    },
+    {
+      "name": "query: fresh guest has 12 shipped images, lazy thumbnails and category filters without external network",
+      "status": "passed"
+    },
+    {
+      "name": "query: builtin favorite, stable reference, application and actual downloaded bytes",
+      "status": "passed"
+    },
+    {
+      "name": "query: builtin first paint completes while Vue entry is blocked",
+      "status": "passed"
+    },
+    {
+      "name": "query: group reset preserves desktop and current image",
+      "status": "passed"
+    },
+    {
+      "name": "query: usable settings layout at 390px",
+      "status": "passed"
+    },
+    {
+      "name": "query: usable settings layout at 768px",
+      "status": "passed"
+    },
+    {
+      "name": "query: usable settings layout at 1366px",
+      "status": "passed"
+    },
+    {
+      "name": "query: usable settings layout at 1440px",
+      "status": "passed"
+    },
+    {
+      "name": "query: authenticated builtin selection survives reload and upgrade",
+      "status": "passed"
+    }
+  ],
+  "errors": [],
+  "realMobileDevice": "not tested"
+}

@@ -1,0 +1,248 @@
+{
+  "date": "2026-10-30",
+  "version": "0.3.1",
+  "checks": [
+    {
+      "name": "pretty: fresh guest enters desktop directly before and after refresh"
+    },
+    {
+      "name": "pretty: help opens only from its explicit settings entry"
+    },
+    {
+      "name": "pretty: hidden corner icon reveals on hover, enters/exits at the same position and retains layout"
+    },
+    {
+      "name": "pretty: keyboard focus reveals the icon and Space/Enter toggle both ways"
+    },
+    {
+      "name": "pretty: light/follow=false/stored text=dark keeps search colors on focus/blur and retains appearance settings",
+      "background": "rgba(255, 255, 255, 0.72)",
+      "ink": "rgb(28, 28, 30)",
+      "placeholder": "rgba(60, 60, 67, 0.62)",
+      "engineInk": "rgb(28, 28, 30)",
+      "engineBackground": "rgba(120, 120, 128, 0.12)",
+      "border": "rgba(255, 255, 255, 0.65)",
+      "opacity": "0.83",
+      "width": "640px",
+      "radius": "17px"
+    },
+    {
+      "name": "pretty: light/follow=false/stored text=light keeps search colors on focus/blur and retains appearance settings",
+      "background": "rgba(255, 255, 255, 0.72)",
+      "ink": "rgb(28, 28, 30)",
+      "placeholder": "rgba(60, 60, 67, 0.62)",
+      "engineInk": "rgb(28, 28, 30)",
+      "engineBackground": "rgba(120, 120, 128, 0.12)",
+      "border": "rgba(255, 255, 255, 0.65)",
+      "opacity": "0.83",
+      "width": "640px",
+      "radius": "17px"
+    },
+    {
+      "name": "pretty: light/follow=true/stored text=dark keeps search colors on focus/blur and retains appearance settings",
+      "background": "rgba(255, 255, 255, 0.72)",
+      "ink": "rgb(28, 28, 30)",
+      "placeholder": "rgba(60, 60, 67, 0.62)",
+      "engineInk": "rgb(28, 28, 30)",
+      "engineBackground": "rgba(120, 120, 128, 0.12)",
+      "border": "rgba(255, 255, 255, 0.65)",
+      "opacity": "0.83",
+      "width": "640px",
+      "radius": "17px"
+    },
+    {
+      "name": "pretty: light/follow=true/stored text=light keeps search colors on focus/blur and retains appearance settings",
+      "background": "rgba(255, 255, 255, 0.72)",
+      "ink": "rgb(28, 28, 30)",
+      "placeholder": "rgba(60, 60, 67, 0.62)",
+      "engineInk": "rgb(28, 28, 30)",
+      "engineBackground": "rgba(120, 120, 128, 0.12)",
+      "border": "rgba(255, 255, 255, 0.65)",
+      "opacity": "0.83",
+      "width": "640px",
+      "radius": "17px"
+    },
+    {
+      "name": "pretty: dark/follow=false/stored text=dark keeps search colors on focus/blur and retains appearance settings",
+      "background": "rgba(255, 255, 255, 0.72)",
+      "ink": "rgb(28, 28, 30)",
+      "placeholder": "rgba(60, 60, 67, 0.62)",
+      "engineInk": "rgb(28, 28, 30)",
+      "engineBackground": "rgba(120, 120, 128, 0.12)",
+      "border": "rgba(255, 255, 255, 0.65)",
+      "opacity": "0.83",
+      "width": "640px",
+      "radius": "17px"
+    },
+    {
+      "name": "pretty: dark/follow=false/stored text=light keeps search colors on focus/blur and retains appearance settings",
+      "background": "rgba(255, 255, 255, 0.72)",
+      "ink": "rgb(28, 28, 30)",
+      "placeholder": "rgba(60, 60, 67, 0.62)",
+      "engineInk": "rgb(28, 28, 30)",
+      "engineBackground": "rgba(120, 120, 128, 0.12)",
+      "border": "rgba(255, 255, 255, 0.65)",
+      "opacity": "0.83",
+      "width": "640px",
+      "radius": "17px"
+    },
+    {
+      "name": "pretty: dark/follow=true/stored text=dark keeps search colors on focus/blur and retains appearance settings",
+      "background": "rgba(30, 32, 40, 0.82)",
+      "ink": "rgb(245, 245, 247)",
+      "placeholder": "rgb(191, 192, 200)",
+      "engineInk": "rgb(245, 245, 247)",
+      "engineBackground": "rgba(190, 190, 200, 0.13)",
+      "border": "rgba(255, 255, 255, 0.2)",
+      "opacity": "0.83",
+      "width": "640px",
+      "radius": "17px"
+    },
+    {
+      "name": "pretty: dark/follow=true/stored text=light keeps search colors on focus/blur and retains appearance settings",
+      "background": "rgba(30, 32, 40, 0.82)",
+      "ink": "rgb(245, 245, 247)",
+      "placeholder": "rgb(191, 192, 200)",
+      "engineInk": "rgb(245, 245, 247)",
+      "engineBackground": "rgba(190, 190, 200, 0.13)",
+      "border": "rgba(255, 255, 255, 0.2)",
+      "opacity": "0.83",
+      "width": "640px",
+      "radius": "17px"
+    },
+    {
+      "name": "pretty: 390px corner does not overlap mobile controls or WordPress admin bar"
+    },
+    {
+      "name": "pretty: 768px corner does not overlap mobile controls or WordPress admin bar"
+    },
+    {
+      "name": "pretty: 1366px corner does not overlap mobile controls or WordPress admin bar"
+    },
+    {
+      "name": "query: fresh guest enters desktop directly before and after refresh"
+    },
+    {
+      "name": "query: help opens only from its explicit settings entry"
+    },
+    {
+      "name": "query: hidden corner icon reveals on hover, enters/exits at the same position and retains layout"
+    },
+    {
+      "name": "query: keyboard focus reveals the icon and Space/Enter toggle both ways"
+    },
+    {
+      "name": "query: light/follow=false/stored text=dark keeps search colors on focus/blur and retains appearance settings",
+      "background": "rgba(255, 255, 255, 0.72)",
+      "ink": "rgb(28, 28, 30)",
+      "placeholder": "rgba(60, 60, 67, 0.62)",
+      "engineInk": "rgb(28, 28, 30)",
+      "engineBackground": "rgba(120, 120, 128, 0.12)",
+      "border": "rgba(255, 255, 255, 0.65)",
+      "opacity": "0.83",
+      "width": "640px",
+      "radius": "17px"
+    },
+    {
+      "name": "query: light/follow=false/stored text=light keeps search colors on focus/blur and retains appearance settings",
+      "background": "rgba(255, 255, 255, 0.72)",
+      "ink": "rgb(28, 28, 30)",
+      "placeholder": "rgba(60, 60, 67, 0.62)",
+      "engineInk": "rgb(28, 28, 30)",
+      "engineBackground": "rgba(120, 120, 128, 0.12)",
+      "border": "rgba(255, 255, 255, 0.65)",
+      "opacity": "0.83",
+      "width": "640px",
+      "radius": "17px"
+    },
+    {
+      "name": "query: light/follow=true/stored text=dark keeps search colors on focus/blur and retains appearance settings",
+      "background": "rgba(255, 255, 255, 0.72)",
+      "ink": "rgb(28, 28, 30)",
+      "placeholder": "rgba(60, 60, 67, 0.62)",
+      "engineInk": "rgb(28, 28, 30)",
+      "engineBackground": "rgba(120, 120, 128, 0.12)",
+      "border": "rgba(255, 255, 255, 0.65)",
+      "opacity": "0.83",
+      "width": "640px",
+      "radius": "17px"
+    },
+    {
+      "name": "query: light/follow=true/stored text=light keeps search colors on focus/blur and retains appearance settings",
+      "background": "rgba(255, 255, 255, 0.72)",
+      "ink": "rgb(28, 28, 30)",
+      "placeholder": "rgba(60, 60, 67, 0.62)",
+      "engineInk": "rgb(28, 28, 30)",
+      "engineBackground": "rgba(120, 120, 128, 0.12)",
+      "border": "rgba(255, 255, 255, 0.65)",
+      "opacity": "0.83",
+      "width": "640px",
+      "radius": "17px"
+    },
+    {
+      "name": "query: dark/follow=false/stored text=dark keeps search colors on focus/blur and retains appearance settings",
+      "background": "rgba(255, 255, 255, 0.72)",
+      "ink": "rgb(28, 28, 30)",
+      "placeholder": "rgba(60, 60, 67, 0.62)",
+      "engineInk": "rgb(28, 28, 30)",
+      "engineBackground": "rgba(120, 120, 128, 0.12)",
+      "border": "rgba(255, 255, 255, 0.65)",
+      "opacity": "0.83",
+      "width": "640px",
+      "radius": "17px"
+    },
+    {
+      "name": "query: dark/follow=false/stored text=light keeps search colors on focus/blur and retains appearance settings",
+      "background": "rgba(255, 255, 255, 0.72)",
+      "ink": "rgb(28, 28, 30)",
+      "placeholder": "rgba(60, 60, 67, 0.62)",
+      "engineInk": "rgb(28, 28, 30)",
+      "engineBackground": "rgba(120, 120, 128, 0.12)",
+      "border": "rgba(255, 255, 255, 0.65)",
+      "opacity": "0.83",
+      "width": "640px",
+      "radius": "17px"
+    },
+    {
+      "name": "query: dark/follow=true/stored text=dark keeps search colors on focus/blur and retains appearance settings",
+      "background": "rgba(30, 32, 40, 0.82)",
+      "ink": "rgb(245, 245, 247)",
+      "placeholder": "rgb(191, 192, 200)",
+      "engineInk": "rgb(245, 245, 247)",
+      "engineBackground": "rgba(190, 190, 200, 0.13)",
+      "border": "rgba(255, 255, 255, 0.2)",
+      "opacity": "0.83",
+      "width": "640px",
+      "radius": "17px"
+    },
+    {
+      "name": "query: dark/follow=true/stored text=light keeps search colors on focus/blur and retains appearance settings",
+      "background": "rgba(30, 32, 40, 0.82)",
+      "ink": "rgb(245, 245, 247)",
+      "placeholder": "rgb(191, 192, 200)",
+      "engineInk": "rgb(245, 245, 247)",
+      "engineBackground": "rgba(190, 190, 200, 0.13)",
+      "border": "rgba(255, 255, 255, 0.2)",
+      "opacity": "0.83",
+      "width": "640px",
+      "radius": "17px"
+    },
+    {
+      "name": "query: 390px corner does not overlap mobile controls or WordPress admin bar"
+    },
+    {
+      "name": "query: 768px corner does not overlap mobile controls or WordPress admin bar"
+    },
+    {
+      "name": "query: 1366px corner does not overlap mobile controls or WordPress admin bar"
+    },
+    {
+      "name": "Touch emulation: visible corner control can enter and exit minimal mode"
+    },
+    {
+      "name": "No uncaught browser errors"
+    }
+  ],
+  "errors": [],
+  "chromium": "156.0.8078.4"
+}

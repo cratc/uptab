@@ -1,0 +1,4 @@
+import PomodoroTile from './PomodoroTile.vue'
+import PomodoroWindow from './PomodoroWindow.vue'
+import { state } from '../../store.js'
+export default {type:'pomodoro',label:'番茄钟',desc:'专注与休息，刷新继续计时',category:'效率',order:60,sizes:[{w:2,h:1,label:'2×1'},{w:2,h:2,label:'2×2'}],defaults:{focus:25,short:5,long:15,sound:0,notify:0},fields:[{key:'sound',label:'声音',type:'select',options:[{value:0,label:'关闭'},{value:1,label:'启用（需在窗口主动点击）'}]},{key:'notify',label:'通知',type:'select',options:[{value:0,label:'关闭'},{value:1,label:'启用（需浏览器授权）'}]},{key:'focus',label:'专注（分钟）',type:'number',min:1,max:180},{key:'short',label:'短休（分钟）',type:'number',min:1,max:60},{key:'long',label:'长休（分钟）',type:'number',min:1,max:60}],component:PomodoroTile,window:PomodoroWindow,onOpen:(tile)=>{state.dailyWindow={type:'pomodoro',id:tile.id}}}

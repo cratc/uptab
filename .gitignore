@@ -1,0 +1,7 @@
+/vendor/
+/frontend/node_modules/
+/tests/phpunit/.phpunit.result.cache
+/tests/phpunit/wp-tests-config.php
+/frontend/test-results/
+/release/
+.dsh-project-memory/

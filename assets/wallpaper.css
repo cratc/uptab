@@ -1,0 +1,40 @@
+/* 首屏加载层与 Vue 桌面共用一个背景，挂载应用时保留当前图片。 */
+.uptab-wallpaper {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #f2f2f7;
+}
+
+/* 默认背景只在未设置图片或初次加载失败时出现。 */
+html[data-uptab-wallpaper='default'] .uptab-wallpaper {
+  background-image:
+    radial-gradient(64% 46% at 10% -10%, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0) 60%),
+    radial-gradient(52% 46% at 86% 2%, rgba(194, 160, 255, 0.45) 0%, rgba(194, 160, 255, 0) 64%),
+    radial-gradient(66% 58% at 100% 108%, rgba(150, 108, 255, 0.45) 0%, rgba(150, 108, 255, 0) 62%),
+    linear-gradient(135deg, #bdd3ff 0%, #cbc9ff 38%, #e0caff 68%, #f0daff 100%);
+}
+
+.uptab-wallpaper__image {
+  position: absolute;
+  /* 给模糊预留出血，避免四周露出半透明边缘。 */
+  inset: -50px;
+  background-image: var(--ut-wallpaper-image, none);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  filter: var(--ut-wallpaper-filter, none);
+}
+
+/* 加载提示现在直接显示在用户壁纸上，用浅色玻璃保证深色图片上的文字可读。 */
+.uptab-boot,
+.wall > .notice {
+  padding: 14px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
