@@ -265,18 +265,18 @@ function openChild(tile) {
     border: 1px solid var(--ut-glass-line);
     border-radius: var(--ut-icon-radius);
     /* 封面是浅色磨砂玻璃：底下的壁纸透出来一点，但看不清内容。 */
-    background: rgba(255, 255, 255, 0.45);
+    background: var(--ut-glass-sheen), var(--ut-glass);
     backdrop-filter: blur(var(--ut-glass-blur)) saturate(var(--ut-glass-saturate));
     -webkit-backdrop-filter: blur(var(--ut-glass-blur)) saturate(var(--ut-glass-saturate));
     opacity: var(--ut-icon-opacity);
-    box-shadow: var(--ut-shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    box-shadow: var(--ut-glass-rim), var(--ut-shadow-md);
     cursor: pointer;
     transition: background var(--ut-dur) var(--ut-ease), box-shadow var(--ut-dur) var(--ut-ease),
       transform var(--ut-dur-fast) var(--ut-ease);
   }
 
   .folder:hover .folder__cover {
-    box-shadow: var(--ut-shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    box-shadow: var(--ut-glass-rim), var(--ut-shadow-lg);
   }
 
   .folder:active .folder__cover {

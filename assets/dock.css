@@ -16,7 +16,7 @@
 
 .uptab-dock-wrap {
   position: fixed;
-  bottom: var(--ut-dock-bottom, 20px);
+  bottom: var(--ut-dock-bottom, 24px);
   display: flex;
   z-index: var(--ut-dock-z, 20);
 }
@@ -52,7 +52,7 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: var(--ut-dock-gap, 15px);
+  gap: var(--ut-dock-gap, 10px);
   box-sizing: border-box;
 
   /* 书签多了不出屏：容器封顶，横向滚。滚动条藏掉，滚轮/触控板照旧能滚。 */
@@ -64,7 +64,7 @@
 
   padding: var(--ut-dock-pad, 10px);
   border: 1px solid var(--ut-dock-line, rgba(255, 255, 255, 0.72));
-  border-radius: var(--ut-dock-radius, 22px);
+  border-radius: var(--ut-dock-radius, 26px);
 
   /*
    * 玻璃的「颜色」由注入的 --ut-dock-fill 决定，CSS 不写死白色。
@@ -72,7 +72,7 @@
    * 白提亮白等于什么都没发生 —— 所以全站那根改用淡蓝 tint（见 class-dock.php 的 TINTS）。
    * 默认值留白，只是没注入时的兜底。
    */
-  background: var(--ut-dock-fill, rgba(255, 255, 255, 0.66));
+  background: var(--ut-dock-fill, rgba(255, 255, 255, 0.418));
   backdrop-filter: blur(var(--ut-dock-blur, 36px)) saturate(var(--ut-dock-sat, 190%))
     brightness(var(--ut-dock-bright, 1.02));
   -webkit-backdrop-filter: blur(var(--ut-dock-blur, 36px)) saturate(var(--ut-dock-sat, 190%))
@@ -83,12 +83,13 @@
    * 里面顶缘一道亮线、底缘一道弱反光、整圈一层内雾 —— 合起来像一块有厚度的玻璃板。
    */
   box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.05),
-    0 12px 34px rgba(0, 0, 0, 0.12),
-    0 2px 7px rgba(0, 0, 0, 0.05),
+    0 0 0 1px rgba(35, 60, 85, 0.03),
+    0 16px 44px rgba(30, 57, 88, 0.14),
+    0 3px 8px rgba(30, 57, 88, 0.04),
     inset 0 1px 0 var(--ut-dock-rim, rgba(255, 255, 255, 0.85)),
     inset 0 -1px 0 rgba(255, 255, 255, 0.28),
-    inset 0 0 14px rgba(255, 255, 255, 0.22);
+    inset 1px 0 0 rgba(255, 255, 255, 0.35),
+    inset -1px 0 0 rgba(255, 255, 255, 0.16);
   transition: background 160ms cubic-bezier(0.4, 0, 0.2, 1),
     border-color 160ms cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -104,9 +105,9 @@
   border-radius: inherit;
   pointer-events: none;
   background: linear-gradient(
-    180deg,
+    145deg,
     var(--ut-dock-shine, rgba(255, 255, 255, 0.45)),
-    rgba(255, 255, 255, 0) 48%
+    rgba(255, 255, 255, 0) 42%
   );
 }
 
@@ -142,12 +143,12 @@
 .uptab-dock__item {
   flex: 0 0 auto;
   box-sizing: border-box;
-  width: var(--ut-dock-size, 60px);
-  height: var(--ut-dock-size, 60px);
+  width: var(--ut-dock-size, 52px);
+  height: var(--ut-dock-size, 52px);
   display: grid;
   place-items: center;
   padding: 0;
-  border-radius: var(--ut-dock-icon-radius, 12px);
+  border-radius: var(--ut-dock-icon-radius, 14px);
   border: 1px solid rgba(0, 0, 0, 0.06);
   background: #fff;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
@@ -160,8 +161,17 @@
 
 .uptab-dock__item:hover,
 .uptab-dock__item:focus-visible {
-  background: rgba(120, 120, 128, 0.08);
-  outline: none;
+  box-shadow: 0 4px 12px rgba(30, 57, 88, 0.14);
+}
+
+.uptab-dock__item:focus-visible {
+  outline: 2px solid #0084ff;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .uptab-dock__item:hover { transform: translateY(-3px); }
+  .uptab-dock__item:active { transform: scale(0.97); }
 }
 
 .uptab-dock__item:active {
@@ -175,14 +185,14 @@
 }
 
 .uptab-dock__img {
-  width: calc(var(--ut-dock-size, 60px) * 0.565);
-  height: calc(var(--ut-dock-size, 60px) * 0.565);
+  width: calc(var(--ut-dock-size, 52px) * 0.565);
+  height: calc(var(--ut-dock-size, 52px) * 0.565);
   object-fit: contain;
   -webkit-user-drag: none;
 }
 
 .uptab-dock__glyph {
-  font-size: calc(var(--ut-dock-size, 60px) * 0.413);
+  font-size: calc(var(--ut-dock-size, 52px) * 0.413);
   font-weight: 600;
   line-height: 1;
   color: #0084ff;

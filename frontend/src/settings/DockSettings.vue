@@ -109,7 +109,7 @@ const previewVars = computed(() => {
     <div class="field" data-setting-key="dock_on_page">
       <div class="field__text">
         <label class="field__label">书签页显示底栏</label>
-        <small class="field__hint">关掉后书签页里那根底栏不再出现</small>
+        <small class="field__hint">在书签页底部显示常用入口</small>
       </div>
       <div class="field__ctl is-end">
         <button
@@ -127,7 +127,7 @@ const previewVars = computed(() => {
     <div class="field" data-setting-key="dock_home">
       <div class="field__text">
         <label class="field__label">左上角首页按钮</label>
-        <small class="field__hint">书签页底栏左上角的房子图标，点了回站点首页；全站那根不加</small>
+        <small class="field__hint">在书签页底栏显示返回站点首页的入口</small>
       </div>
       <div class="field__ctl is-end">
         <button
@@ -145,7 +145,7 @@ const previewVars = computed(() => {
     <div class="field" data-setting-key="dock_on_global">
       <div class="field__text">
         <label class="field__label">全站显示底栏</label>
-        <small class="field__hint">书签页以外的页面也挂一根；登录用户读数据库，游客读浏览器本地那份</small>
+        <small class="field__hint">在站点的其他页面显示同一份底栏</small>
       </div>
       <div class="field__ctl is-end">
         <button
@@ -163,7 +163,7 @@ const previewVars = computed(() => {
     <div class="field" data-setting-key="dock_reserve">
       <div class="field__text">
         <label class="field__label">页面底部预留高度</label>
-        <small class="field__hint">给页面补一截下边距，底栏就不会压住页脚；高度按底栏实际尺寸自动算</small>
+        <small class="field__hint">自动预留底部空间，避免底栏遮挡页面内容</small>
       </div>
       <div class="field__ctl is-end">
         <button
@@ -336,22 +336,22 @@ const previewVars = computed(() => {
   </div>
 </template>
 
-<style scoped>
-  .dock-settings {
+<style scoped>.dock-settings {
     padding: 4px 2px 24px;
   }
 
-  /* 预览：底纹用一条浅渐变代替真实页面背景，白毛玻璃在纯白背景上看不出边界。 */
+
   .preview {
     display: flex;
     justify-content: center;
     padding: 30px 20px;
     margin-bottom: 6px;
     border-radius: 16px;
-    background: linear-gradient(135deg, #bdd3ff 0%, #cbc9ff 40%, #e0caff 72%, #f0daff 100%);
+    background: var(--ut-wallpaper-default);
+    overflow: hidden;
   }
 
-  /* 结构与真实底栏一致：一根玻璃条里排图标，各设置项各管一层。 */
+
   .preview__bar {
     position: relative;
     display: flex;
@@ -371,7 +371,7 @@ const previewVars = computed(() => {
       inset 0 0 14px rgba(255, 255, 255, 0.22);
   }
 
-  /* 顶部光带，与真实底栏的 ::before 同一条渐变 */
+
   .preview__bar::before {
     content: '';
     position: absolute;
@@ -398,166 +398,5 @@ const previewVars = computed(() => {
     border: 1px solid rgba(0, 0, 0, 0.06);
     background: #fff;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
-  }
-
-  .group {
-    margin: 26px 0 10px;
-    color: var(--ut-ink-dim);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-  }
-
-  .field {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 12px 2px;
-    border-bottom: 1px solid var(--ut-line);
-  }
-
-  .field__text {
-    flex: 1;
-    display: grid;
-    gap: 3px;
-    min-width: 0;
-  }
-
-  .field__label {
-    flex: 0 0 108px;
-    font-size: 13.5px;
-  }
-
-  .field__text .field__label {
-    flex: none;
-  }
-
-  .field__hint {
-    color: var(--ut-ink-dim);
-    font-size: 12px;
-    line-height: 1.5;
-  }
-
-  .field__ctl {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .field__ctl.is-end {
-    flex: 0 0 auto;
-    justify-content: flex-end;
-  }
-
-  .range {
-    flex: 1;
-    min-width: 0;
-    height: 4px;
-    appearance: none;
-    border-radius: 999px;
-    background: var(--ut-fill-2);
-    outline: none;
-  }
-
-  .range::-webkit-slider-thumb {
-    appearance: none;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: var(--ut-accent);
-    cursor: pointer;
-    box-shadow: var(--ut-shadow-sm);
-  }
-
-  .num {
-    width: 62px;
-    padding: 6px 8px;
-    border: 1px solid var(--ut-line);
-    border-radius: 9px;
-    background: var(--ut-fill);
-    font-size: 13px;
-    text-align: center;
-  }
-
-  .unit {
-    color: var(--ut-ink-dim);
-    font-size: 12px;
-  }
-
-  .text {
-    width: 100%;
-    padding: 8px 12px;
-    border: 1px solid var(--ut-line);
-    border-radius: 10px;
-    background: var(--ut-fill);
-    font-size: 13px;
-    outline: none;
-  }
-
-  .text:focus {
-    border-color: var(--ut-accent-line);
-  }
-
-  .switch {
-    position: relative;
-    flex: 0 0 auto;
-    width: 44px;
-    height: 24px;
-    padding: 2px;
-    border-radius: 999px;
-    background: rgba(120, 120, 128, 0.32);
-    transition: background var(--ut-dur-slow) var(--ut-ease);
-  }
-
-  .switch__dot {
-    display: block;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: #fff;
-    transition: transform var(--ut-dur-slow) var(--ut-ease);
-  }
-
-  .switch.is-on {
-    background: var(--ut-primary);
-  }
-
-  .switch.is-on .switch__dot {
-    transform: translateX(20px);
-  }
-
-  .seg {
-    display: inline-flex;
-    padding: 3px;
-    border-radius: 999px;
-    background: var(--ut-fill);
-  }
-
-  .seg button {
-    padding: 5px 14px;
-    border-radius: 999px;
-    color: var(--ut-ink-dim);
-    font-size: 12.5px;
-    transition: background var(--ut-dur) var(--ut-ease), color var(--ut-dur) var(--ut-ease);
-  }
-
-  .seg button.is-on {
-    background: var(--ut-primary);
-    color: #fff;
-  }
-
-  .reset {
-    display: block;
-    margin: 28px auto 0;
-    padding: 10px 20px;
-    border-radius: 999px;
-    color: var(--ut-danger);
-    font-size: 13px;
-    transition: background var(--ut-dur-slow) var(--ut-ease);
-  }
-
-  .reset:hover {
-    background: rgba(224, 131, 111, 0.12);
   }
 </style>

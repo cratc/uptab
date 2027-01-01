@@ -7,7 +7,7 @@ import {
   openSettings,
   openPageDialog,
   openMarket,
-  openEditor, submitToUserlib, moveItem,
+  openEditor, submitToUserlib, moveItem, checkLibrarySource,
   openWidgetSettings,
   removeItem,
   addToDock,
@@ -114,6 +114,7 @@ const items = computed(() => {
   if (type === 'bookmark' && t) {
     return [
       { label: '编辑', action: () => openEditor(t.id) },
+      ...(t.source === 'library' && Number(t.site_id) > 0 ? [{ label: '查看来源与更新', action: () => checkLibrarySource(t) }] : []),
       { label: '存入我的书签库', action: () => submitToUserlib(t) },
       { label: '移动到', children: destinations(t) },
       { label: '加入底栏', action: () => addToDock(t), disabled: t.zone === 'dock' },
@@ -144,7 +145,10 @@ const items = computed(() => {
   }
 
   if (type === 'dock' && t) {
-    return [{ label: '从底栏移除', action: () => removeItem(t), danger: true }]
+    return [
+      ...(t.source === 'library' && Number(t.site_id) > 0 ? [{ label: '查看来源与更新', action: () => checkLibrarySource(t) }] : []),
+      { label: '从底栏移除', action: () => removeItem(t), danger: true },
+    ]
   }
 
   if (type === 'page') {
@@ -337,12 +341,13 @@ onBeforeUnmount(() => {
   .ctx-veil {
     position: fixed;
     inset: 0;
-    z-index: 80;
+    /* 菜单已传送到 body，需高于 WordPress 桌面挂载点（1000）。 */
+    z-index: 1050;
   }
 
   .ctx {
     position: fixed;
-    z-index: 81;
+    z-index: 1051;
     min-width: 168px;
     padding: 6px;
     border: 1px solid var(--ut-glass-line);

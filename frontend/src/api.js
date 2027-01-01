@@ -140,8 +140,9 @@ async function performRequest(url, options = {}) {
   const read = async (address) => {
     try {
       res = await send(address, options)
-      try { body = await res.json() } catch (error) { body = null }
+      try { body = await res.json() } catch (error) { if (options.signal?.aborted) throw error; body = null }
     } catch (error) {
+      if (options.signal?.aborted) throw error
       throw new ApiError('连接中断，操作结果尚未确认，请检查网络', 0, 'uptab_network_failed', {
         outcome: options.method && options.method !== 'GET' ? 'unknown' : 'failed',
       })
@@ -224,6 +225,25 @@ function post(url, data) {
   })
 }
 
+// 只读仓库请求可被切换操作取消，并设置上限，避免网络挂起后一直显示加载中。
+async function libraryRead(url, { signal, force = false } = {}) {
+  const controller = new AbortController()
+  let timedOut = false
+  const cancel = () => controller.abort()
+  if (signal?.aborted) cancel()
+  else signal?.addEventListener('abort', cancel, { once: true })
+  const timer = setTimeout(() => { timedOut = true; controller.abort() }, 12000)
+  try {
+    return await request(url, { auth: false, signal: controller.signal, cache: force ? 'no-store' : 'no-cache' })
+  } catch (error) {
+    if (timedOut && !signal?.aborted) throw new ApiError('网址库读取超时，请重试', 0, 'uptab_library_timeout', { outcome: 'failed' })
+    throw error
+  } finally {
+    clearTimeout(timer)
+    signal?.removeEventListener('abort', cancel)
+  }
+}
+
 export const api = {
   /**
    * 会话探测：此刻到底是不是登录用户。
@@ -259,8 +279,9 @@ export const api = {
   saveSettings: (data) => post(routes.settings, data),
 
   /* 网站仓库 */
-  libraryCategories: () => request(routes.libraryCategories, { auth: false }),
-  librarySites: (params) => request(routeUrl(routes.librarySites, '', params), { auth: false }),
+  libraryCategories: (options) => libraryRead(routes.libraryCategories, options),
+  librarySites: (params, options) => libraryRead(routeUrl(routes.librarySites, '', params), options),
+  librarySite: (id, options) => libraryRead(routeUrl(routes.librarySites, `/${Number(id)}`), { ...options, force: true }),
 
   /* 自定义网站的「获取信息」。得服务器去抓一次目标网址，游客态没有这个能力。 */
   libraryFetch: (url) =>

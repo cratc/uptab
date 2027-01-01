@@ -5,6 +5,10 @@
     "src": "node_modules/pinyin-pro/dist/esm/index.mjs",
     "isDynamicEntry": true
   },
+  "src/assets/engines/bing.svg": {
+    "file": "assets/bing-DJKffo03.svg",
+    "src": "src/assets/engines/bing.svg"
+  },
   "src/fonts/AileronBold.woff2": {
     "file": "assets/AileronBold-BglbRgMJ.woff2",
     "src": "src/fonts/AileronBold.woff2"
@@ -22,7 +26,7 @@
     "src": "src/fonts/FrickRegular.woff2"
   },
   "src/main.js": {
-    "file": "assets/main-C3YDSfa5.js",
+    "file": "assets/main-DxYwFthZ.js",
     "name": "main",
     "src": "src/main.js",
     "isEntry": true,
@@ -30,9 +34,10 @@
       "node_modules/pinyin-pro/dist/esm/index.mjs"
     ],
     "css": [
-      "assets/main-DC4ntXcb.css"
+      "assets/main-FUSaFUWw.css"
     ],
     "assets": [
+      "assets/bing-DJKffo03.svg",
       "assets/AileronBold-BglbRgMJ.woff2",
       "assets/CorbenRegular-Blbi51Q6.woff2",
       "assets/FrickRegular-BvjFDd8p.woff2",

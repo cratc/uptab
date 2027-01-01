@@ -30,7 +30,7 @@ function tint(index) {
     </div>
 
     <div v-if="!list.length" class="empty">
-      还没有可用的热榜来源。让管理员在 WP 后台的「uptab 导航 → 热榜接口」里加几个。
+      暂无可用的热榜来源。管理员添加来源后，即可在这里选择显示内容。
     </div>
 
     <div v-else class="list">
@@ -52,6 +52,7 @@ function tint(index) {
           :class="{ 'is-on': hotSourceOn(item.slug) }"
           type="button"
           :aria-pressed="hotSourceOn(item.slug)"
+          :aria-label="'启用'+item.title"
           @click="setHotSourceOn(item.slug, !hotSourceOn(item.slug))"
         >
           <span class="switch__dot" />
@@ -60,14 +61,13 @@ function tint(index) {
     </div>
 
     <p class="hint">
-      来源由管理员在后台统一配置，接口地址和顺序你这边改不了；开着的源会在热榜组件的顶部排成一行 tab，
-      鼠标放在组件里滚动就能翻。
+      来源由管理员统一维护。启用后会显示在桌面热榜组件的顶部，可通过滚动切换。
     </p>
   </div>
 </template>
 
 <style scoped>
-  .hot-settings {
+.hot-settings {
     padding: 4px 2px 24px;
   }
 
@@ -139,40 +139,5 @@ function tint(index) {
     font-size: 12px;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-
-  .switch {
-    position: relative;
-    flex: 0 0 auto;
-    width: 44px;
-    height: 24px;
-    padding: 2px;
-    border-radius: 999px;
-    background: rgba(120, 120, 128, 0.32);
-    transition: background var(--ut-dur-slow) var(--ut-ease);
-  }
-
-  .switch__dot {
-    display: block;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: #fff;
-    transition: transform var(--ut-dur-slow) var(--ut-ease);
-  }
-
-  .switch.is-on {
-    background: var(--ut-primary);
-  }
-
-  .switch.is-on .switch__dot {
-    transform: translateX(20px);
-  }
-
-  .hint {
-    margin: 16px 0 0;
-    color: var(--ut-ink-dim);
-    font-size: 12.5px;
-    line-height: 1.8;
   }
 </style>

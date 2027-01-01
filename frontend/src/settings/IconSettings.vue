@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import { state, setSetting, resetIconSettings } from '../store.js'
+import { state, setSetting } from '../store.js'
 
 /**
  * 图标设置。改哪一项，墙上的图标当次就变；存库走 store 的防抖，
@@ -53,7 +53,7 @@ function toggleGapLink() {
 
       <div class="smooth__text">
         <strong>更好的圆角</strong>
-        <small>为圆角启用 G2 连续，使其更加自然</small>
+        <small>让图标边缘过渡更柔和自然</small>
       </div>
 
       <button
@@ -95,7 +95,7 @@ function toggleGapLink() {
 
     <h3 class="group">图标间距</h3>
 
-    <div class="field">
+    <div class="field" data-setting-key="gap_link">
       <label class="field__label">行列联动调整</label>
       <div class="field__ctl is-end">
         <button
@@ -190,6 +190,7 @@ function toggleGapLink() {
           class="switch"
           :class="{ 'is-on': s.auto_wrap }"
           type="button"
+          :aria-pressed="!!s.auto_wrap"
           @click="setSetting('auto_wrap', !s.auto_wrap)"
         >
           <span class="switch__dot" />
@@ -314,8 +315,7 @@ function toggleGapLink() {
   </div>
 </template>
 
-<style scoped>
-  .icon-settings {
+<style scoped>.icon-settings {
     padding: 4px 2px 24px;
   }
 
@@ -331,8 +331,8 @@ function toggleGapLink() {
 
   .smooth__preview {
     flex: 0 0 auto;
-    width: 62px;
-    height: 62px;
+    width: 48px;
+    height: 48px;
     background: linear-gradient(140deg, #7aa2ff, #3d63b5);
     box-shadow: var(--ut-shadow-sm);
   }
@@ -344,6 +344,7 @@ function toggleGapLink() {
   }
 
   .smooth__text strong {
+    color: var(--ut-ink);
     font-size: 14px;
     font-weight: 600;
   }
@@ -351,144 +352,5 @@ function toggleGapLink() {
   .smooth__text small {
     color: var(--ut-ink-dim);
     font-size: 12.5px;
-  }
-
-  .group {
-    margin: 26px 0 10px;
-    color: var(--ut-ink-dim);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-  }
-
-  .field {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 12px 2px;
-    border-bottom: 1px solid var(--ut-line);
-  }
-
-  .field__label {
-    flex: 0 0 108px;
-    font-size: 13.5px;
-  }
-
-  .field__ctl {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .field__ctl.is-end {
-    justify-content: flex-end;
-  }
-
-  .range {
-    flex: 1;
-    min-width: 0;
-    height: 4px;
-    appearance: none;
-    border-radius: 999px;
-    background: var(--ut-fill-2);
-    outline: none;
-  }
-
-  .range::-webkit-slider-thumb {
-    appearance: none;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: var(--ut-accent);
-    cursor: pointer;
-    box-shadow: var(--ut-shadow-sm);
-  }
-
-  .num {
-    width: 62px;
-    padding: 6px 8px;
-    border: 1px solid var(--ut-line);
-    border-radius: 9px;
-    background: var(--ut-fill);
-    font-size: 13px;
-    text-align: center;
-  }
-
-  .switch {
-    position: relative;
-    flex: 0 0 auto;
-    width: 44px;
-    height: 24px;
-    padding: 2px;
-    border-radius: 999px;
-    background: rgba(120, 120, 128, 0.32);
-    transition: background var(--ut-dur-slow) var(--ut-ease);
-  }
-
-  .switch__dot {
-    display: block;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: #fff;
-    transition: transform var(--ut-dur-slow) var(--ut-ease);
-  }
-
-  .switch.is-on {
-    background: var(--ut-primary);
-  }
-
-  .switch.is-on .switch__dot {
-    transform: translateX(20px);
-  }
-
-  .seg {
-    display: inline-flex;
-    padding: 3px;
-    border-radius: 999px;
-    background: var(--ut-fill);
-  }
-
-  .seg button {
-    padding: 5px 14px;
-    border-radius: 999px;
-    color: var(--ut-ink-dim);
-    font-size: 12.5px;
-    transition: background var(--ut-dur) var(--ut-ease), color var(--ut-dur) var(--ut-ease);
-  }
-
-  .seg button.is-on {
-    background: var(--ut-primary);
-    color: #fff;
-  }
-
-  .chip {
-    padding: 6px 12px;
-    border: 1px solid var(--ut-line);
-    border-radius: 999px;
-    color: var(--ut-ink-dim);
-    font-size: 12.5px;
-    transition: background var(--ut-dur) var(--ut-ease), color var(--ut-dur) var(--ut-ease), border-color var(--ut-dur) var(--ut-ease);
-  }
-
-  .chip.is-on {
-    border-color: transparent;
-    background: var(--ut-primary);
-    color: #fff;
-  }
-
-  .reset {
-    display: block;
-    margin: 28px auto 0;
-    padding: 10px 20px;
-    border-radius: 999px;
-    color: var(--ut-danger);
-    font-size: 13px;
-    transition: background var(--ut-dur-slow) var(--ut-ease);
-  }
-
-  .reset:hover {
-    background: rgba(224, 131, 111, 0.12);
   }
 </style>

@@ -133,10 +133,11 @@ window.uptabWallpaperConfig = <?php echo wp_json_encode( array( 'guest' => ! $up
 	html,body{margin:0;padding:0;height:100%}
 	/* 首屏兜底（构建 CSS 加载前防闪色）。配色必须与 styles.css 的浅色主题保持一致，
 	 * 它输出在 wp_head() 之后、与构建 CSS 同特异性 —— 这里写了什么 body 的字色就是什么。 */
-	body.uptab-shell{background:#f2f2f7;color:#1c1c1e;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+	body.uptab-shell{background:#f2f2f7;color:#1c1c1e;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Segoe UI","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
 
 	/* 挂载点保持透明，首屏提示和桌面共用外面的背景层。 */
-	.uptab-app{position:fixed;inset:0;z-index:1;display:grid;place-items:center;color:#1c1c1e}
+	/* 整屏应用高于主题在 wp_footer 注入的悬浮工具，仍低于 WordPress 管理工具栏。 */
+	.uptab-app{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;color:#1c1c1e}
 	.uptab-boot{text-align:center;font-size:14px}
 	.uptab-boot p{margin:0 0 8px;color:rgba(60,60,67,.75)}
 	.uptab-boot .uptab-mark{color:#0084ff;letter-spacing:.24em;text-transform:uppercase;font-size:12px}

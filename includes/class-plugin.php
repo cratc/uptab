@@ -25,6 +25,8 @@ class Uptab_Nav_Plugin {
 	}
 
 	private function __construct() {
+		Uptab_Nav_Library::init();
+		Uptab_Nav_Library_Bridge::init();
 		add_action( 'init', array( $this, 'init' ) );
 		add_action( 'rest_api_init', array( 'Uptab_Nav_REST', 'register' ) );
 		add_filter( 'theme_page_templates', array( $this, 'page_templates' ) );

@@ -23,6 +23,7 @@ define( 'UPTAB_NAV_URL', plugin_dir_url( __FILE__ ) );
 require_once UPTAB_NAV_DIR . 'includes/class-install.php';
 require_once UPTAB_NAV_DIR . 'includes/class-builtin-wallpapers.php';
 require_once UPTAB_NAV_DIR . 'includes/class-library.php';
+require_once UPTAB_NAV_DIR . 'includes/class-library-bridge.php';
 require_once UPTAB_NAV_DIR . 'includes/class-fetch.php';
 // 稳定的数据门面负责载入各业务类及共享的归属、规范化与事务工具。
 require_once UPTAB_NAV_DIR . 'includes/class-store.php';

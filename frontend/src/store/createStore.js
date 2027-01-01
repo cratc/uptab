@@ -8,6 +8,7 @@ import { createState } from './state.js'
 import { createSyncStore } from './sync.js'
 import { createSettingsStore } from './settings.js'
 import { createMarketStore } from './market.js'
+import { createLibrarySourceStore } from './library-source.js'
 import { createWallpapersStore } from './wallpapers.js'
 import { createSelectorsStore } from './selectors.js'
 import { createNotesStore } from './notes.js'
@@ -34,7 +35,7 @@ export function createStore({ remoteApi, localApi, guest = false }) {
     } = createSettingsStore({ runtime, state, queueRetry })
 
     const {
-      openMarket, closeMarket, setMarketSection, loadCategories, loadSites, gotoSitesPage, submitToUserlib,
+      openMarket, closeMarket, setMarketSection, prepareMarket, loadCategories, loadSites, gotoSitesPage, submitToUserlib,
     } = createMarketStore({ runtime, state, say, queueRetry })
 
     const {
@@ -86,13 +87,14 @@ export function createStore({ remoteApi, localApi, guest = false }) {
     const recovery = createRecoveryStore({ runtime, state, boot, setNoteDraft, openNoteWindow, loadNotes, createNote, saveNote, setSetting, say })
     const bulk = createBulkStore({ runtime, state, say, resetNoteJobs })
     const bookmarks = createBookmarksStore({ runtime, state, say })
+    const librarySource = createLibrarySourceStore({ runtime, state, say })
     return {
-      ...backup, ...recovery, ...bookmarks, ...bulk,
+      ...backup, ...recovery, ...bookmarks, ...bulk, ...librarySource,
       loadAccountWallpapers, uploadAccountWallpaper, removeAccountWallpaper,
       CUSTOM_WALLPAPER_LIMIT, CUSTOM_WALLPAPER_MAX, boot, setSetting, resetSettingKeys, resetIconSettings,
       resetSearchSettings, resetClockSettings, resetWallpaperSettings, resetDockSettings, openLink,
       rememberPage, saveScrollTop, restoreScrollTop, selectPage, openSettings, closeSettings, openMarket,
-      closeMarket, setMarketSection, loadCategories, loadSites, gotoSitesPage, addLibrarySite,
+      closeMarket, setMarketSection, prepareMarket, loadCategories, loadSites, gotoSitesPage, addLibrarySite,
       addPrivateSite, removeItem, deleteItems, undoLast, dismissUndo, enterSelection, exitSelection,
       toggleSelect, commitSelection, selectedItems, openMenu, closeMenu, confirmBox, askConfirm,
       runConfirm, closeConfirm, updateItemSize, openEditor, closeEditor, saveItemEdit, editTarget,

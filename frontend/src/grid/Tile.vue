@@ -189,6 +189,7 @@ function onMenu(event) {
   }
 
   .tile__block {
+    position: relative;
     display: grid;
     place-items: center;
     width: 100%;
@@ -203,8 +204,23 @@ function onMenu(event) {
       filter var(--ut-dur) var(--ut-ease), transform var(--ut-dur-fast) var(--ut-ease);
   }
 
+  .tile__block::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.24), transparent 50%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -1px 0 rgba(0, 0, 0, 0.035);
+    pointer-events: none;
+  }
+
   .tile:hover .tile__block {
     box-shadow: var(--ut-shadow-lg);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .tile:not(.is-source):hover .tile__block { transform: translateY(-4px); }
+    .tile:not(.is-source):active .tile__block { transform: translateY(0) scale(var(--ut-press)); }
   }
 
   .tile:active .tile__block {
@@ -251,12 +267,13 @@ function onMenu(event) {
 
   .tile__label {
     position: absolute;
-    top: calc(100% + 6px);
+    top: calc(100% + 9px);
     left: -6px;
     right: -6px;
     overflow: hidden;
     color: var(--ut-label-ink);
     font-size: var(--ut-label-size);
+    font-weight: 500;
     line-height: 1.35;
     text-align: center;
     text-overflow: ellipsis;

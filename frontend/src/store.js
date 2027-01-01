@@ -9,6 +9,7 @@ setDropHandler(store.handleDrop)
 setTouchHoldHandler((item, zone, x, y) => store.openMenu(zone === 'dock' ? 'dock' : item.kind || 'bookmark', item.id, x, y))
 
 export const {
+  checkLibrarySource, closeLibrarySource, applyLibrarySource, prepareMarket,
   exportBackup, previewBackup, restoreBackup,
   checkSync, recoverDraft, adoptServer, clearReview, reconcileReview, downloadCurrent,
   openImport, openGuestMigration, closeImport, previewImport, commitImport, reconcileImport, recoverPending, loadSnapshots, previewSnapshot, restoreSnapshot,

@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { childrenByParent, gridTiles, labelHidden, state } from '../store.js'
+import { childrenByParent, gridTiles, labelHidden, state, prepareMarket } from '../store.js'
 import { widgetOf } from '../widgets/index.js'
 import { layoutFree } from './freelayout.js'
 import Tile from './Tile.vue'
@@ -199,10 +199,10 @@ const emptyTip = computed(() => mobile.value
         @mouseenter="tipOpen = true"
         @mouseleave="tipOpen = false"
       >
-        <button class="grid__add-block" type="button" aria-label="添加图标" @click="$emit('open-market', 'site')">＋</button>
+        <button class="grid__add-block" type="button" aria-label="添加图标" @pointerenter="prepareMarket" @focus="prepareMarket" @click="$emit('open-market', 'site')">＋</button>
 
         <div v-if="tipOpen" class="grid__add-tip">
-          <button type="button" @click="$emit('open-market', 'site')">添加网址</button>
+          <button type="button" @pointerenter="prepareMarket" @focus="prepareMarket" @click="$emit('open-market', 'site')">添加网址</button>
           <button type="button" @click="$emit('open-market', 'widget')">添加小部件</button>
         </div>
       </div>
@@ -234,7 +234,7 @@ const emptyTip = computed(() => mobile.value
     grid-auto-rows: var(--ut-icon-size);
     gap: var(--ut-gap-row) var(--ut-gap-col);
     justify-content: center;
-    width: var(--ut-spread-width);
+    width: min(var(--ut-spread-width), 100%);
     margin: 0 auto;
   }
 
@@ -307,9 +307,12 @@ const emptyTip = computed(() => mobile.value
     display: grid;
     place-items: center;
     border-radius: var(--ut-icon-radius);
-    border: 1px dashed var(--ut-line-strong);
-    background: var(--ut-fill-3);
-    color: var(--ut-ink-3);
+    border: 1px solid var(--ut-glass-line);
+    background: var(--ut-glass-sheen), var(--ut-glass-thin);
+    backdrop-filter: blur(var(--ut-glass-blur)) saturate(var(--ut-glass-saturate));
+    -webkit-backdrop-filter: blur(var(--ut-glass-blur)) saturate(var(--ut-glass-saturate));
+    box-shadow: var(--ut-glass-rim);
+    color: var(--ut-ink-dim);
     font-size: calc(var(--ut-icon-size) * 0.36);
     transition: border-color var(--ut-dur) var(--ut-ease), color var(--ut-dur) var(--ut-ease),
       background var(--ut-dur) var(--ut-ease);

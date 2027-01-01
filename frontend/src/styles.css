@@ -35,12 +35,16 @@
   --ut-fill-press: rgba(120, 120, 128, 0.22);
 
   /* 玻璃材质：浮层专用 */
-  --ut-glass: rgba(255, 255, 255, 0.72);
-  --ut-glass-strong: rgba(255, 255, 255, 0.86);
-  --ut-glass-thin: rgba(255, 255, 255, 0.55);
-  --ut-glass-blur: 20px;
-  --ut-glass-saturate: 180%;
-  --ut-glass-line: rgba(255, 255, 255, 0.65);
+  --ut-glass: rgba(255, 255, 255, 0.48);
+  --ut-glass-strong: rgba(255, 255, 255, 0.82);
+  --ut-glass-thin: rgba(255, 255, 255, 0.26);
+  --ut-glass-blur: 28px;
+  --ut-glass-saturate: 160%;
+  --ut-glass-line: rgba(255, 255, 255, 0.76);
+  --ut-glass-sheen: linear-gradient(145deg, rgba(255, 255, 255, 0.42), transparent 42%, rgba(255, 255, 255, 0.08));
+  --ut-glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.88), inset 0 -1px 0 rgba(255, 255, 255, 0.24);
+  --ut-panel-glass: rgba(250, 252, 255, 0.84);
+  --ut-sidebar-glass: rgba(235, 241, 249, 0.42);
 
   /* 强调 / 语义色 */
   --ut-accent: #0084ff;
@@ -53,8 +57,8 @@
   --ut-danger-weak: rgba(255, 59, 48, 0.12);
 
   /* 遮罩：iOS 弹窗背景很轻 */
-  --ut-scrim: rgba(0, 0, 0, 0.28);
-  --ut-scrim-blur: 8px;
+  --ut-scrim: rgba(20, 35, 55, 0.20);
+  --ut-scrim-blur: 6px;
 
   /* 圆角档位 */
   --ut-radius-sm: 8px;
@@ -65,26 +69,26 @@
 
   /* 阴影：iOS 柔和 */
   --ut-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
-  --ut-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
-  --ut-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.06);
-  --ut-shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --ut-shadow-md: 0 6px 16px rgba(30, 57, 88, 0.08), 0 1px 3px rgba(30, 57, 88, 0.04);
+  --ut-shadow-lg: 0 16px 40px rgba(30, 57, 88, 0.14), 0 3px 8px rgba(30, 57, 88, 0.05);
+  --ut-shadow-glass: var(--ut-glass-rim), 0 12px 36px rgba(30, 57, 88, 0.10), 0 2px 6px rgba(30, 57, 88, 0.04);
 
   /* 动效 */
-  --ut-ease: cubic-bezier(0.4, 0, 0.2, 1);
-  --ut-dur-fast: 120ms;
-  --ut-dur: 160ms;
-  --ut-dur-slow: 200ms;
+  --ut-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ut-dur-fast: 160ms;
+  --ut-dur: 240ms;
+  --ut-dur-slow: 360ms;
   --ut-press: 0.97;
 
   /* 图标设置默认值，运行时被覆盖 */
-  --ut-icon-size: 81px;
-  --ut-icon-radius: 15px;
+  --ut-icon-size: 64px;
+  --ut-icon-radius: 18px;
   --ut-icon-opacity: 1;
-  --ut-gap-row: 45px;
-  --ut-gap-col: 45px;
-  --ut-label-size: 14px;
-  --ut-spread-width: 81%;
-  --ut-search-gap: 8px;
+  --ut-gap-row: 44px;
+  --ut-gap-col: 40px;
+  --ut-label-size: 12px;
+  --ut-spread-width: 920px;
+  --ut-search-gap: 48px;
   --ut-smooth: 1;
 }
 
@@ -102,7 +106,7 @@ body {
 body.uptab-shell {
   background: var(--ut-bg-0);
   color: var(--ut-ink);
-  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'PingFang SC', 'Segoe UI', 'Microsoft YaHei', sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
 }
@@ -209,6 +213,26 @@ img {
 
 :root[data-uptab-theme="dark"]{--ut-ink:#f5f5f7;--ut-ink-dim:#bfc0c8;--ut-ink-3:#93949e;--ut-label-ink:#f5f5f7;--ut-label-shadow:0 1px 3px #000;--ut-line:rgba(255,255,255,.18);--ut-line-strong:rgba(255,255,255,.28);--ut-bg-0:#16171d;--ut-bg-1:#24252c;--ut-panel-solid:#24252c;--ut-glass:rgba(30,32,40,.82);--ut-glass-strong:rgba(30,32,40,.94);--ut-glass-thin:rgba(30,32,40,.68);--ut-glass-line:rgba(255,255,255,.2);--ut-fill:rgba(190,190,200,.13);--ut-fill-press:rgba(190,190,200,.25);--ut-scrim:rgba(0,0,0,.55)}
 :root[data-uptab-theme="dark"] .clock{color:var(--ut-ink)}
+:root[data-uptab-theme="dark"] {
+  --ut-glass: rgba(28, 35, 48, 0.58);
+  --ut-glass-strong: rgba(30, 37, 50, 0.90);
+  --ut-glass-thin: rgba(28, 35, 48, 0.34);
+  --ut-glass-line: rgba(255, 255, 255, 0.20);
+  --ut-glass-sheen: linear-gradient(145deg, rgba(255, 255, 255, 0.10), transparent 45%, rgba(255, 255, 255, 0.02));
+  --ut-glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  --ut-panel-glass: rgba(27, 33, 45, 0.90);
+  --ut-sidebar-glass: rgba(16, 23, 35, 0.26);
+}
 :root[data-uptab-minimal="true"] .grid,:root[data-uptab-minimal="true"] .pages,:root[data-uptab-minimal="true"] .uptab-dock-wrap,:root[data-uptab-minimal="true"] .page-tabs{display:none!important}
 
 :root[data-uptab-minimal="true"] .grid-wrap,:root[data-uptab-minimal="true"] .tabs,:root[data-uptab-minimal="true"] .page-bar{display:none!important}
+
+/* 动效只作用于位移和透明度；尊重系统的减少动态效果偏好。 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -18,6 +18,12 @@ delete_option( 'uptab_nav_db_version' );
 delete_option( 'uptab_nav_limits' );
 delete_option( 'uptab_nav_version' );
 delete_option( 'uptab_nav_weather_mode' );
+delete_option( 'uptab_nav_library_version' );
+delete_transient( 'uptab_nav_library_cats' );
+delete_transient( 'uptab_nav_desktop_page' );
+for ( $uptab_cache_slot = 0; $uptab_cache_slot < 64; $uptab_cache_slot++ ) {
+	delete_transient( 'uptab_nav_library_page_' . $uptab_cache_slot );
+}
 
 $wpdb->query( "DELETE FROM {$wpdb->usermeta} WHERE meta_key = 'uptab_settings'" );
 $wpdb->query( "DELETE FROM {$wpdb->usermeta} WHERE meta_key = '_uptab_restore_receipts'" );

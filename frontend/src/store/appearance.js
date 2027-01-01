@@ -1,5 +1,6 @@
 /** 设置派生的 CSS 变量、标签和 Dock 外观。 */
 import { computed } from 'vue'
+import { GUEST_DEFAULTS as DEFAULTS } from '../data/preset.js'
 
 export function createAppearanceStore({ state }) {
   const labelHidden = computed(() => !!state.settings.label_hidden)
@@ -95,7 +96,7 @@ export function createAppearanceStore({ state }) {
 
   /**
    * 设置 → CSS 变量。墙面各处只读这些变量，不各自算一遍。
-   * 「与搜索框间隔」是 0–20 档，一档 4px（最大 80px），默认 2 档 = 8px。
+   * 「与搜索框间隔」是 0–20 档，一档 4px（最大 80px），默认 12 档 = 48px。
    * 搜索框那几项同理：长度/高度/圆角是 px；毛玻璃 0–100 映射成 0–20px 的模糊半径。
    */
   const cssVars = computed(() => {
@@ -114,24 +115,24 @@ export function createAppearanceStore({ state }) {
     const dockTint = DOCK_TINTS[dockTintName(s, true)]
 
     return {
-      '--ut-icon-size': px(s.icon_size, 81),
-      '--ut-icon-radius': px(s.icon_radius, 15),
+      '--ut-icon-size': px(s.icon_size, DEFAULTS.icon_size),
+      '--ut-icon-radius': px(s.icon_radius, DEFAULTS.icon_radius),
       '--ut-icon-opacity': String(
         Math.min(1, Math.max(0.1, (Number(s.icon_opacity) || 100) / 100))
       ),
-      '--ut-gap-row': px(s.gap_row, 45),
-      '--ut-gap-col': px(s.gap_col, 45),
-      '--ut-label-size': px(s.label_size, 14),
+      '--ut-gap-row': px(s.gap_row, DEFAULTS.gap_row),
+      '--ut-gap-col': px(s.gap_col, DEFAULTS.gap_col),
+      '--ut-label-size': px(s.label_size, DEFAULTS.label_size),
       '--ut-spread-width':
-        s.spread_unit === 'pixel' ? px(s.spread_width, 81) : `${Number.isFinite(spread) ? spread : 81}%`,
-      '--ut-search-gap': px((Number(s.search_gap) || 0) * 4, 8),
-      '--ut-search-radius': px(s.search_radius, 20),
-      '--ut-search-height': px(s.search_height, 40),
-      '--ut-search-width': px(s.search_width, 687),
+        s.spread_unit === 'pixel' ? px(s.spread_width, DEFAULTS.spread_width) : `${Number.isFinite(spread) ? spread : DEFAULTS.spread_width}%`,
+      '--ut-search-gap': px(num(s.search_gap, DEFAULTS.search_gap) * 4, DEFAULTS.search_gap * 4),
+      '--ut-search-radius': px(s.search_radius, DEFAULTS.search_radius),
+      '--ut-search-height': px(s.search_height, DEFAULTS.search_height),
+      '--ut-search-width': px(s.search_width, DEFAULTS.search_width),
       '--ut-search-opacity': String(
         Math.min(1, Math.max(0, num(s.search_opacity, 100) / 100))
       ),
-      '--ut-search-blur': px(num(s.search_blur, 20) / 5, 4),
+      '--ut-search-blur': px(num(s.search_blur, DEFAULTS.search_blur) / 5, DEFAULTS.search_blur / 5),
       /*
        * 搜索框玻璃固定是白色毛玻璃，文字只能用深色 —— 旧的「浅色文字」档在
        * 白底上读不出来。两档都映射成深字，存量用户存的 'light' 也就地兜底，
@@ -139,10 +140,10 @@ export function createAppearanceStore({ state }) {
        */
       '--ut-search-ink': '#1c1c1e',
       '--ut-search-ink-dim': 'rgba(60, 60, 67, 0.62)',
-      '--ut-clock-size': px(s.clock_size, 64),
+      '--ut-clock-size': px(s.clock_size, DEFAULTS.clock_size),
       // '#ffffff' 是旧深色主题的默认值，浅色主题下白字压白底不可读，就地兜底成深字。
       '--ut-clock-color':
-        s.clock_color && s.clock_color !== '#ffffff' ? s.clock_color : '#1c1c1e',
+        s.clock_color && s.clock_color !== '#ffffff' ? s.clock_color : DEFAULTS.clock_color,
       '--ut-clock-font': CLOCK_FONTS[s.clock_font] || CLOCK_FONTS.default,
       '--ut-smooth': s.radius_smooth ? '1' : '0',
       /*
@@ -150,14 +151,14 @@ export function createAppearanceStore({ state }) {
        * 全站那一根由 includes/class-dock.php 把同样的键内联到 <nav> 上。
        * 加了新键，两边都要补。
        */
-      '--ut-dock-size': dockPx(s.dock_size, 60, 50, 100),
-      '--ut-dock-gap': dockPx(s.dock_gap, 15, 4, 28),
+      '--ut-dock-size': dockPx(s.dock_size, DEFAULTS.dock_size, 50, 100),
+      '--ut-dock-gap': dockPx(s.dock_gap, DEFAULTS.dock_gap, 4, 28),
       '--ut-dock-pad': dockPx(s.dock_padding, 10, 4, 28),
-      '--ut-dock-radius': dockPx(s.dock_radius, 22, 0, 40),
-      '--ut-dock-icon-radius': dockPx(s.dock_icon_radius, 12, 0, 26),
+      '--ut-dock-radius': dockPx(s.dock_radius, DEFAULTS.dock_radius, 0, 40),
+      '--ut-dock-icon-radius': dockPx(s.dock_icon_radius, DEFAULTS.dock_icon_radius, 0, 26),
       '--ut-dock-blur': dockPx(s.dock_blur, 36, 0, 60),
-      '--ut-dock-bottom': dockPx(s.dock_bottom, 20, 4, 120),
-      '--ut-dock-fill': dockTint.fill(Math.min(1, Math.max(0, num(s.dock_opacity, 68) / 100))),
+      '--ut-dock-bottom': dockPx(s.dock_bottom, DEFAULTS.dock_bottom, 4, 120),
+      '--ut-dock-fill': dockTint.fill(Math.min(1, Math.max(0, num(s.dock_opacity, DEFAULTS.dock_opacity) / 100))),
       '--ut-dock-line': dockTint.line,
       '--ut-dock-shine': dockTint.shine,
       '--ut-dock-rim': dockTint.rim,

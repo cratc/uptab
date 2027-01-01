@@ -1,5 +1,6 @@
 <?php
 /** Run via wp eval-file against the isolated browser test site only. */
+global $wpdb;
 if ( 'cli' !== PHP_SAPI || ! preg_match( '/^uptab_nav_test_[a-z0-9_]+$/', DB_NAME ) ) {
 	throw new RuntimeException( 'Browser fixtures require an isolated uptab_nav_test_ database.' );
 }

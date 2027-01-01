@@ -105,7 +105,7 @@ try {
       await p.locator('.clock').click()
       assert.equal((await appearance(p)).background, initial.background)
       const isDark = theme === 'dark' && follow
-      assert.equal(initial.background, isDark ? 'rgba(30, 32, 40, 0.82)' : 'rgba(255, 255, 255, 0.72)')
+      assert.equal(initial.background, isDark ? 'rgba(28, 35, 48, 0.58)' : 'rgba(255, 255, 255, 0.48)')
       assert.equal(initial.ink, isDark ? 'rgb(245, 245, 247)' : 'rgb(28, 28, 30)')
       assert.equal(initial.engineInk, initial.ink)
       assert.equal(initial.width, '640px'); assert.equal(initial.radius, '17px'); assert.equal(initial.opacity, '0.83')

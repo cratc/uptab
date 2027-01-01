@@ -773,3 +773,15 @@ THE SOFTWARE.
 
 内置 12 张壁纸与扩展图标均为项目原创程序绘制，无第三方图片依赖。壁纸 CC0-1.0 记录见 `assets/wallpapers/LICENSES.md`；扩展没有第三方运行依赖。生成时使用的 Pillow 仅安装在外部临时开发目录，不随插件或扩展运行包发布。本轮没有新增 npm 运行依赖。
 
+## 搜索引擎品牌 SVG 图标
+
+来源与仓库许可核对日期：2027-01-01。
+
+- `frontend/src/assets/engines/google.svg`：来自 gilbarbara/logos 的 `logos/google-icon.svg`。
+- `frontend/src/assets/engines/bing.svg`：来自 gilbarbara/logos 的 `logos/bing.svg`。
+- `frontend/src/assets/engines/baidu.svg`：来自 Simple Icons 的 `icons/baidu.svg`，本地增加蓝色填充 `#2932E1`。
+
+上述两仓库均声明 CC0 1.0 Universal。logos 许可原文随源码保留于 `frontend/src/assets/engines/LICENSE-logos.txt`；各资源下载地址与 Simple Icons 许可原文地址见该目录的 `README.md`。
+
+此记录描述上游仓库的许可声明，不代表获得品牌方的商标授权。CC0 不授予商标或专利权；图标和名称的相关权利归各自权利人。本项目仅使用这些图标识别对应搜索服务，不表示品牌方赞助、认可或合作。
+

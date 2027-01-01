@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>uptab 前端预览</title>
 </head>
-<body>
+<body class="uptab-shell">
+  <div class="uptab-wallpaper" aria-hidden="true"><div class="uptab-wallpaper__image"></div></div>
   <div id="uptab-app"></div>
 
   <script>
@@ -15,6 +16,7 @@
     //   http://127.0.0.1:5173/?nonce=xxxx
     const query = new URLSearchParams(location.search);
     window.uptabConfig = {
+      guest: !query.get('nonce'),
       routes: {
         bootstrap: '/wp-json/uptab/v1/bootstrap',
         pages: '/wp-json/uptab/v1/pages',
@@ -29,7 +31,16 @@
       version: 'dev-preview',
       user: { id: 0, name: 'dev' },
     };
+    // 无 WordPress 的本地预览：公共图库留空，桌面与设置仍使用真实的游客数据源。
+    if (window.uptabConfig.guest) {
+      const json = (value) => 'data:application/json,' + encodeURIComponent(JSON.stringify(value));
+      Object.assign(window.uptabConfig.routes, {
+        wallpapers: json({ wallpapers: [] }),
+        hotSources: json({ sources: [] }),
+      });
+    }
   </script>
+  <script type="module">import '../assets/dock.css'</script>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

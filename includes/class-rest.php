@@ -503,14 +503,20 @@ class Uptab_Nav_REST {
 			return false;
 		}
 
-		$key   = 'uptab_rl_' . $bucket . '_' . md5( $ip );
-		$count = (int) get_transient( $key );
+		$key = 'uptab_rl_' . $bucket . '_' . md5( $ip );
+		$now = time();
+		$entry = get_transient( $key );
+		if ( ! is_array( $entry ) || empty( $entry['reset'] ) || (int) $entry['reset'] <= $now ) {
+			$entry = array( 'count' => 0, 'reset' => $now + $window );
+		}
+		$count = (int) $entry['count'];
 
 		if ( $count >= $limit ) {
 			return true;
 		}
 
-		set_transient( $key, $count + 1, $window );
+		$entry['count'] = $count + 1;
+		set_transient( $key, $entry, max( 1, (int) $entry['reset'] - $now ) );
 
 		return false;
 	}
@@ -730,6 +736,7 @@ class Uptab_Nav_REST {
 			array(
 				'available'  => Uptab_Nav_Library::available(),
 				'categories' => Uptab_Nav_Library::categories(),
+				'version'    => Uptab_Nav_Library::version(),
 			)
 		);
 	}

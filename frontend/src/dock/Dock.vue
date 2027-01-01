@@ -26,6 +26,8 @@ const posClass = computed(() => {
 
 /** 玻璃风格：liquid 默认带棱与光带，frost 退回普通毛玻璃。 */
 const glassClass = computed(() => dockGlassClass(state.settings))
+const brokenIcons = ref(new Set())
+watch(dockTiles, () => { brokenIcons.value = new Set() }, { deep: true })
 
 /** 窄屏隐藏阈值：320 是下限，取到 320 等于基本不隐藏。 */
 const hideBelow = computed(() => {
@@ -129,7 +131,7 @@ function open(tile) {
         @pointerdown="dragStart(tile, 'dock', $event)"
         @contextmenu.stop.prevent="onMenu(tile, $event)"
       >
-        <img v-if="tile.icon" class="uptab-dock__img" :src="tile.icon" alt="" draggable="false">
+        <img v-if="tile.icon && !brokenIcons.has(tile.id)" class="uptab-dock__img" :src="tile.icon" alt="" draggable="false" @error="brokenIcons.add(tile.id)">
         <span v-else class="uptab-dock__glyph" :style="{ color: tile.color || '#0084ff' }">
           {{ glyphOf(tile) }}
         </span>

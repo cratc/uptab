@@ -48,7 +48,7 @@ class Uptab_Nav_Settings {
 	}
 
 	/**
-	 * 外观设置的默认值，取自 docs/外观记录.md 里的截图数值。
+	 * 外观设置的默认值，使用统一的浅色液态玻璃视觉预设。
 	 *
 	 * 搜索框那几项的单位：圆角/高度/长度是 px；不透明度 0-100（整体 opacity）；
 	 * 毛玻璃 0-100（前端按 /5 映射成 0-20px 的背景模糊）。
@@ -58,39 +58,39 @@ class Uptab_Nav_Settings {
 			'theme' => 'light', 'minimal' => false, 'wall_favorites' => '[]', 'wall_categories' => '{}',
             'search_history' => true, 'search_suggest' => false, 'search_translate' => false,
             'radius_smooth' => true,      // 更好的圆角（G2 连续）
-			'icon_radius'   => 15,        // 图标圆角
-			'icon_size'     => 81,        // 图标大小
+			'icon_radius'   => 18,        // 图标圆角
+			'icon_size'     => 64,        // 图标大小
 			'icon_opacity'  => 100,       // 不透明度
 			'gap_link'      => false,     // 行列联动调整
-			'gap_row'       => 45,        // 行间距
-			'gap_col'       => 45,        // 列间距
+			'gap_row'       => 44,        // 行间距
+			'gap_col'       => 40,        // 列间距
 			'auto_wrap'     => true,      // 图标自动换行
 			'layout_mode'   => 'compact', // 紧凑 / 自由
-			'label_size'    => 14,        // 图标名称大小
+			'label_size'    => 12,        // 图标名称大小
 			'label_hidden'  => false,     // 无字模式
-			'spread_width'  => 81,        // 图标分布宽度
-			'spread_unit'   => 'percent', // 比例 / 像素
-			'search_gap'    => 2,         // 与搜索框间隔（0-20 档，一档 4px，默认 2 档＝8px）
+			'spread_width'  => 920,       // 图标分布宽度，宽屏保持集中
+			'spread_unit'   => 'pixel',   // 比例 / 像素
+			'search_gap'    => 12,        // 与搜索框间隔（0-20 档，一档 4px，默认 12 档＝48px）
 			'search_engine' => 'bing',    // 当前使用的引擎 id，默认必应
 			'search_engines' => '',       // 自定义搜索引擎，JSON 数组 [{id,name,url,color,enabled}]
 			'search_disabled' => '[]',    // 被停用的内置引擎 id，JSON 数组
-			'search_radius' => 20,        // 搜索框圆角，0-25
-			'search_height' => 40,        // 搜索框高度，38-60
-			'search_width'  => 687,       // 搜索框长度（宽度），400-1200
+			'search_radius' => 25,        // 搜索框圆角，0-25
+			'search_height' => 48,        // 搜索框高度，38-60
+			'search_width'  => 600,       // 搜索框长度（宽度），400-1200
 			'search_opacity' => 100,      // 搜索框不透明度，0-100
-			'search_blur'   => 20,        // 搜索框毛玻璃强度，0-100
+			'search_blur'   => 80,        // 搜索框毛玻璃强度，0-100
 			'search_text'   => 'dark',    // 搜索框文字颜色：dark / light（玻璃已翻成白色毛玻璃，深字可读；前端两档都按深字渲染）
 			'search_visible' => true,     // 显示搜索框
 			'search_dark_follow' => true, // 搜索框跟随深色模式，关闭时保留浅色玻璃
 			'clock_time'    => true,      // 时间显示
-			'clock_lunar'   => true,      // 农历显示
+			'clock_lunar'   => false,     // 农历默认收起，保留日期和星期
 			'clock_week'    => true,      // 星期显示
 			'clock_date'    => true,      // 日期显示
 			'clock_24h'     => true,      // 24 小时制
-			'clock_second'  => true,      // 精确到秒
+			'clock_second'  => false,      // 精确到秒
 			'clock_font'    => 'default', // 时间字体：default / mono / serif / round / aileron / corben / frick / dseg（后四个是插件内置字体，见 frontend/src/fonts/）
-			'clock_size'    => 64,        // 时间大小，24-160（px）
-			'clock_color'   => '#1c1c1e', // 文字颜色（浅色主题下默认深字；旧默认 #ffffff 由前端兜底成深字）
+			'clock_size'    => 80,        // 时间大小，24-160（px）
+			'clock_color'   => '#24364b', // 默认蓝灰色，与浅色背景协调
 			'hot_override'  => '{}',      // 热榜来源的个人覆盖：JSON 对象 {slug: 0|1}，只记用户显式改过的那几个；没记的按后台的「默认显示」算
 			'page_cycle'    => true,      // 页面循环滚动：页签滚到底是否循环，默认开
 			'menu_hidden'   => false,     // 隐藏侧边菜单（右侧竖排页签栏）
@@ -119,17 +119,17 @@ class Uptab_Nav_Settings {
 			'dock_reserve'   => false,    // 默认不增高页面底部；用户可主动开启以避开悬浮底栏
 			'dock_exclude'   => '',       // 不显示底栏的页面 ID，逗号分隔
 			'dock_hide_below' => 768,     // 屏宽小于此值隐藏，320-1920
-			'dock_size'      => 60,       // 图标大小，50-100
-			'dock_gap'       => 15,       // 图标间距，4-28
+			'dock_size'      => 52,       // 图标大小，50-100
+			'dock_gap'       => 10,       // 图标间距，4-28
 			'dock_padding'   => 10,       // 底栏内边距，4-28
-			'dock_radius'    => 22,       // 底栏圆角，0-40
-			'dock_icon_radius' => 12,     // 图标圆角，0-26
-			'dock_opacity'   => 68,       // 背景不透明度，0-100
+			'dock_radius'    => 26,       // 底栏圆角，0-40
+			'dock_icon_radius' => 14,     // 图标圆角，0-26
+			'dock_opacity'   => 44,       // 背景不透明度，0-100
 			'dock_blur'      => 36,       // 毛玻璃强度，0-60
 			'dock_tint'      => 'auto',   // 玻璃色调：auto（书签页白 / 全站暗）/ white / blue / dark
 			'dock_glass'     => 'liquid', // 玻璃风格：liquid（带棱与光带）/ frost（普通毛玻璃）
 			'dock_pos'       => 'center', // 位置：center / left / right
-			'dock_bottom'    => 20,       // 距底边，4-120
+			'dock_bottom'    => 24,       // 距底边，4-120
 		);
 	}
 

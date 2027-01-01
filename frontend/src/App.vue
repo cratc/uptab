@@ -11,6 +11,8 @@ import { drag } from './drag/useDrag.js'
 import { widgetWindowOf } from './widgets/index.js'
 import ImportPreview from './transfer/ImportPreview.vue'
 import CollectIntent from './extension/CollectIntent.vue'
+import LibraryIntent from './market/LibraryIntent.vue'
+import LibrarySource from './market/LibrarySource.vue'
 import Clock from './top/Clock.vue'
 import SearchBox from './top/SearchBox.vue'
 import Grid from './grid/Grid.vue'
@@ -365,6 +367,8 @@ function onBlankMenu(event) {
 
   <ImportPreview />
   <CollectIntent />
+  <LibraryIntent />
+  <LibrarySource />
     <ConfirmDialog />
 
     <!-- 右键菜单。五套上下文，位置与项都在组件里算。 -->
@@ -398,7 +402,7 @@ function onBlankMenu(event) {
     inset: 0;
     overflow-x: hidden;
     overflow-y: auto;
-    padding: 7vh 28px 140px;
+    padding: clamp(64px, 12vh, 144px) 28px 140px;
     /* 桌面不该露出滚动条；只藏条，滚动能力照旧（滚轮、触控板、键盘都能滚）。 */
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -418,9 +422,9 @@ function onBlankMenu(event) {
   .wall__top {
     display: grid;
     justify-items: center;
-    gap: 22px;
+    gap: 30px;
     width: 100%;
-    margin-bottom: 8px;
+    margin-bottom: 16px;
   }
 
   .notice {
@@ -546,6 +550,37 @@ function onBlankMenu(event) {
   @media (max-width: 782px) { body.admin-bar .minimal-control { top: 54px; } }
   .mobile-tools { display: none; }
 
+  @media (min-width: 769px) {
+    .mobile-tools {
+      display: flex;
+      position: fixed;
+      top: 22px;
+      left: 24px;
+      gap: 6px;
+      padding: 5px;
+      border: 1px solid var(--ut-glass-line);
+      border-radius: 999px;
+      background: var(--ut-glass-sheen), var(--ut-glass-thin);
+      backdrop-filter: blur(var(--ut-glass-blur)) saturate(var(--ut-glass-saturate));
+      -webkit-backdrop-filter: blur(var(--ut-glass-blur)) saturate(var(--ut-glass-saturate));
+      box-shadow: var(--ut-shadow-glass);
+      z-index: 42;
+    }
+    .mobile-tools button {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 50%;
+      color: var(--ut-ink-dim);
+      transition: background var(--ut-dur) var(--ut-ease), color var(--ut-dur) var(--ut-ease);
+    }
+    .mobile-tools button:hover { background: var(--ut-glass); color: var(--ut-ink); }
+    .mobile-tools button:focus-visible { outline: 2px solid var(--ut-accent); outline-offset: 2px; }
+    body.admin-bar .mobile-tools { top: 54px; }
+  }
+
   @media (max-width: 768px) {
     .mobile-tools {
       display: flex;
@@ -555,7 +590,7 @@ function onBlankMenu(event) {
       gap: 8px;
       z-index: 42;
     }
-    :global(body.admin-bar) .mobile-tools { top: calc(62px + env(safe-area-inset-top)); }
+    body.admin-bar .mobile-tools { top: calc(62px + env(safe-area-inset-top)); }
     .mobile-tools button {
       display: grid;
       place-items: center;
@@ -576,7 +611,7 @@ function onBlankMenu(event) {
       top: calc(max(16px, env(safe-area-inset-top)) - 8px);
       right: max(8px, env(safe-area-inset-right));
     }
-    :global(body.admin-bar) .minimal-control { top: calc(54px + env(safe-area-inset-top)); }
+    body.admin-bar .minimal-control { top: calc(54px + env(safe-area-inset-top)); }
     .minimal-control__button { opacity: 1; }
     .wall__scroll {
       padding: calc(84px + env(safe-area-inset-top)) max(16px, 5vw) calc(112px + env(safe-area-inset-bottom));

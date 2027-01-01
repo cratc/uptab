@@ -2,6 +2,7 @@
 import { computed, reactive, ref } from 'vue'
 import { state, setSetting, say } from '../store.js'
 import { allEngines, customEngines, disabledBuiltinIds, plainCustom } from '../data/engines.js'
+import EngineIcon from '../search/EngineIcon.vue'
 
 /**
  * 搜索引擎设置。内置三个 + 用户自己加的，一视同仁地列出、开关。
@@ -13,6 +14,7 @@ const s = state.settings
 
 const list = computed(() => allEngines(s))
 const enabledCount = computed(() => list.value.filter((one) => one.enabled).length)
+const currentEngine = computed(() => list.value.find(one => one.enabled && one.id === s.search_engine) || list.value.find(one => one.enabled))
 
 const dialogOpen = ref(false)
 const draft = reactive({ id: '', name: '', url: '' })
@@ -101,7 +103,7 @@ function submit() {
 
 <template>
   <div class="engine-settings">
-    <div class="field" data-setting-key="search_engine"><label class="field__label">当前搜索引擎</label><select aria-label="当前搜索引擎" :value="s.search_engine" @change="setSetting('search_engine',$event.target.value)"><option v-for="engine in list.filter(e=>e.enabled)" :key="engine.id" :value="engine.id">{{ engine.name }}</option></select></div>
+    <div class="field" data-setting-key="search_engine"><label class="field__label">当前搜索引擎</label><select aria-label="当前搜索引擎" :value="currentEngine?.id || ''" :disabled="!enabledCount" @change="setSetting('search_engine',$event.target.value)"><option v-if="!enabledCount" value="" disabled>暂无可用引擎</option><option v-for="engine in list.filter(e=>e.enabled)" :key="engine.id" :value="engine.id">{{ engine.name }}</option></select></div>
     <div class="bar">
       <span class="bar__tip">点右侧开关启用或停用</span>
       <span class="bar__count">已启用 {{ enabledCount }} 个</span>
@@ -109,9 +111,7 @@ function submit() {
 
     <div class="list">
       <div v-for="item in list" :key="item.id" class="row" :class="{ 'is-off': !item.enabled }">
-        <span class="row__icon" :style="{ background: item.color || 'var(--ut-primary)' }">
-          {{ item.name.slice(0, 1) }}
-        </span>
+        <EngineIcon class="row__icon" :engine="item" />
 
         <span class="row__text">
           <span class="row__name">{{ item.name }}</span>
@@ -122,20 +122,20 @@ function submit() {
           v-if="item.custom"
           class="row__act"
           type="button"
-          title="编辑"
+          title="编辑" :aria-label="'编辑'+item.name"
           @click="openEdit(item)"
         >
-          ✎
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5 4 4M4 20l4.5-1 12-12a2.8 2.8 0 0 0-4-4l-12 12L4 20Z" /></svg>
         </button>
 
         <button
           v-if="item.custom"
           class="row__act is-danger"
           type="button"
-          title="删除"
+          title="删除" :aria-label="'删除'+item.name"
           @click="remove(item)"
         >
-          ✕
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7" /></svg>
         </button>
 
         <button
@@ -143,6 +143,7 @@ function submit() {
           :class="{ 'is-on': item.enabled }"
           type="button"
           :aria-pressed="item.enabled"
+          :aria-label="'启用'+item.name"
           @click="toggle(item)"
         >
           <span class="switch__dot" />
@@ -150,7 +151,7 @@ function submit() {
       </div>
 
       <button class="add" type="button" @click="openAdd">
-        <span class="add__plus">＋</span>
+        <svg class="add__plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
         自定义
       </button>
     </div>
@@ -162,10 +163,10 @@ function submit() {
 
     <Teleport to="body">
       <div v-if="dialogOpen" class="mask" @click.self="dialogOpen = false">
-        <div class="dlg">
+        <div class="dlg settings-subdialog">
           <header class="dlg__head">
             <h3>{{ isEdit ? '编辑搜索引擎' : '自定义搜索引擎' }}</h3>
-            <button class="dlg__close" type="button" title="关闭" @click="dialogOpen = false">✕</button>
+            <button class="dlg__close" type="button" title="关闭" aria-label="关闭" @click="dialogOpen = false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg></button>
           </header>
 
           <div class="dlg__body">
@@ -201,7 +202,7 @@ function submit() {
 </template>
 
 <style scoped>
-  .engine-settings {
+.engine-settings {
     padding: 4px 2px 24px;
   }
 
@@ -237,15 +238,7 @@ function submit() {
   }
 
   .row__icon {
-    flex: 0 0 auto;
-    width: 36px;
-    height: 36px;
-    display: grid;
-    place-items: center;
-    border-radius: 10px;
-    color: #fff;
-    font-size: 15px;
-    font-weight: 600;
+    --engine-icon-size: 38px;
   }
 
   .row__text {
@@ -269,11 +262,11 @@ function submit() {
 
   .row__act {
     flex: 0 0 auto;
-    width: 26px;
-    height: 26px;
+    width: 32px;
+    height: 32px;
     display: grid;
     place-items: center;
-    border-radius: var(--ut-radius-sm);
+    border-radius: 10px;
     color: var(--ut-ink-dim);
     font-size: 12px;
     transition: background var(--ut-dur) var(--ut-ease), color var(--ut-dur) var(--ut-ease);
@@ -286,35 +279,6 @@ function submit() {
 
   .row__act.is-danger:hover {
     color: var(--ut-danger);
-  }
-
-  .switch {
-    position: relative;
-    flex: 0 0 auto;
-    width: 44px;
-    height: 24px;
-    padding: 2px;
-    border-radius: var(--ut-radius-pill);
-    background: rgba(120, 120, 128, 0.32);
-    transition: background var(--ut-dur) var(--ut-ease);
-  }
-
-  .switch__dot {
-    display: block;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: #fff;
-    box-shadow: var(--ut-shadow-sm);
-    transition: transform var(--ut-dur) var(--ut-ease);
-  }
-
-  .switch.is-on {
-    background: var(--ut-accent);
-  }
-
-  .switch.is-on .switch__dot {
-    transform: translateX(20px);
   }
 
   /* 「自定义」在列表里占一行，虚线框，样式上跟上面几条区分开 */
@@ -336,15 +300,12 @@ function submit() {
   }
 
   .add__plus {
-    font-size: 15px;
+    width: 18px;
+    height: 18px;
   }
 
-  .hint {
-    margin: 14px 2px 0;
-    color: var(--ut-ink-dim);
-    font-size: 12px;
-    line-height: 1.7;
-  }
+  .row__act svg, .dlg__close svg { width: 16px; height: 16px; }
+  :is(.row__act, .add, .dlg__close):focus-visible { outline: 2px solid var(--ut-accent); outline-offset: 2px; }
 
   code {
     padding: 1px 5px;
@@ -416,68 +377,11 @@ function submit() {
     line-height: 1.7;
   }
 
-  .field {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 11px 2px;
-    border-bottom: 1px solid var(--ut-line);
-  }
-
-  .field__label {
-    flex: 0 0 76px;
-    color: var(--ut-ink-dim);
-    font-size: 13px;
-  }
-
-  .input {
-    flex: 1;
-    min-width: 0;
-    padding: 8px 12px;
-    border: 1px solid var(--ut-line);
-    border-radius: var(--ut-radius-sm);
-    background: var(--ut-fill);
-    font-size: 13px;
-    outline: none;
-    transition: border-color var(--ut-dur) var(--ut-ease);
-  }
-
-  .input:focus {
-    border-color: var(--ut-accent-line);
-  }
-
   .dlg__foot {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
     padding: 14px 22px 18px;
     border-top: 1px solid var(--ut-line);
-  }
-
-  .ghost {
-    padding: 9px 18px;
-    border: 1px solid var(--ut-line);
-    border-radius: var(--ut-radius-pill);
-    color: var(--ut-ink-dim);
-    font-size: 13px;
-    transition: border-color var(--ut-dur) var(--ut-ease), color var(--ut-dur) var(--ut-ease);
-  }
-
-  .ghost:hover {
-    border-color: var(--ut-line-strong);
-    color: var(--ut-ink);
-  }
-
-  .primary {
-    padding: 9px 22px;
-    border-radius: var(--ut-radius-pill);
-    background: var(--ut-accent);
-    color: var(--ut-ink-on-accent);
-    font-size: 13px;
-    transition: background var(--ut-dur) var(--ut-ease);
-  }
-
-  .primary:hover {
-    background: var(--ut-accent-press);
   }
 </style>

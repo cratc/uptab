@@ -11,10 +11,42 @@
 /* 默认背景只在未设置图片或初次加载失败时出现。 */
 html[data-uptab-wallpaper='default'] .uptab-wallpaper {
   background-image:
-    radial-gradient(64% 46% at 10% -10%, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0) 60%),
-    radial-gradient(52% 46% at 86% 2%, rgba(194, 160, 255, 0.45) 0%, rgba(194, 160, 255, 0) 64%),
-    radial-gradient(66% 58% at 100% 108%, rgba(150, 108, 255, 0.45) 0%, rgba(150, 108, 255, 0) 62%),
-    linear-gradient(135deg, #bdd3ff 0%, #cbc9ff 38%, #e0caff 68%, #f0daff 100%);
+    var(--ut-wallpaper-default);
+}
+
+:root {
+  --ut-wallpaper-default:
+    radial-gradient(ellipse at 76% 8%, rgba(255, 241, 224, 0.88), transparent 48%),
+    radial-gradient(ellipse at 10% 4%, rgba(242, 250, 252, 0.95), transparent 52%),
+    radial-gradient(ellipse at 8% 94%, rgba(103, 163, 183, 0.40), transparent 56%),
+    radial-gradient(ellipse at 94% 100%, rgba(121, 151, 192, 0.38), transparent 58%),
+    linear-gradient(145deg, #e5eff2, #c9dce5 54%, #d9e5e9);
+}
+
+/* 默认壁纸的弧面只绘制一次，不叠加到用户自己的图片上。 */
+html[data-uptab-wallpaper='default'] .uptab-wallpaper::after {
+  content: '';
+  position: absolute;
+  width: 118vw;
+  height: 100vw;
+  left: 21%;
+  top: 39%;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  border-radius: 50%;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.24), transparent 38%);
+  box-shadow: 0 -24px 80px rgba(255, 255, 255, 0.17), inset 0 14px 60px rgba(255, 255, 255, 0.18);
+  transform: rotate(-24deg);
+}
+
+:root[data-uptab-theme='dark'] {
+  --ut-wallpaper-default:
+    radial-gradient(ellipse at 78% 8%, rgba(111, 112, 149, 0.30), transparent 50%),
+    radial-gradient(ellipse at 4% 100%, rgba(38, 116, 143, 0.50), transparent 60%),
+    linear-gradient(145deg, #1c2c3e, #14283e 54%, #253b54);
+}
+
+html[data-uptab-theme='dark'][data-uptab-wallpaper='default'] .uptab-wallpaper::after {
+  opacity: 0.24;
 }
 
 .uptab-wallpaper__image {

@@ -1,0 +1,101 @@
+import assert from 'node:assert/strict'
+import { writeFile } from 'node:fs/promises'
+import { createRequire } from 'node:module'
+import { fileURLToPath } from 'node:url'
+const require = createRequire(new URL('../../frontend/package.json', import.meta.url))
+const { chromium } = require('playwright')
+const origin = process.env.UPTAB_PREVIEW_URL || 'http://localhost:5173'
+assert.ok(['localhost', '127.0.0.1'].includes(new URL(origin).hostname), 'Use a local preview')
+const browser = await chromium.launch({ headless: true })
+const report = { checks: [], errors: [] }
+const labels = ['图标设置','壁纸设置','底栏设置','时间设置','其它设置','搜索框','搜索引擎','组件设置','热榜来源','个人中心','数据管理','使用帮助与扩展']
+async function open(page) {
+  await page.goto(origin)
+  await page.getByRole('button', { name: '设置', exact: true }).click()
+  await page.getByRole('dialog', { name: '设置', exact: true }).waitFor()
+}
+async function navigate(page, label, width) {
+  if (width <= 700 && await page.locator('.mobile-back').isVisible()) await page.locator('.mobile-back').click()
+  await page.locator('.side__item').filter({ hasText: label }).click()
+  await page.getByRole('heading', { name: label, exact: true, level: 2 }).waitFor()
+  await page.waitForFunction(() => document.activeElement === document.querySelector('#settings-section-title'))
+}
+try {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' })
+  await context.route('**/*', route => {
+    const url = new URL(route.request().url())
+    return url.origin === origin || ['data:', 'blob:'].includes(url.protocol) ? route.continue() : route.abort()
+  })
+  const page = await context.newPage()
+  page.on('pageerror', error => report.errors.push(error.stack))
+  await open(page)
+  for (const width of [1440, 1024, 768, 390, 360]) {
+    await page.setViewportSize({ width, height: width <= 700 ? 844 : 1000 })
+    for (const label of labels) {
+      await navigate(page, label, width)
+      const overflow = await page.locator('.body__scroll').evaluate(el => el.scrollWidth > el.clientWidth + 1)
+      assert.equal(overflow, false, width + 'px horizontal overflow in ' + label)
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false)
+      assert.equal(await page.locator('.side__item[aria-current=page]').count(), 1)
+    }
+    report.checks.push(width + 'px: all 12 settings pages remain inside the viewport')
+  }
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await navigate(page, '搜索框', 1440)
+  assert.equal(await page.getByRole('button', { name: '保存搜索历史', exact: true }).count(), 1)
+  const history = page.getByRole('button', { name: '保存搜索历史', exact: true })
+  const before = await history.getAttribute('aria-pressed')
+  await history.click()
+  assert.notEqual(await history.getAttribute('aria-pressed'), before)
+  await page.waitForFunction(() => document.querySelector('.save-status')?.dataset.status === 'success')
+  await page.reload()
+  await page.getByRole('button', { name: '设置', exact: true }).click()
+  await navigate(page, '搜索框', 1440)
+  assert.equal(await page.getByRole('button', { name: '保存搜索历史', exact: true }).getAttribute('aria-pressed'), before === 'true' ? 'false' : 'true')
+  await page.screenshot({ path: fileURLToPath(new URL('../../docs/settings-refresh-search.png', import.meta.url)) })
+  report.checks.push('Search history appears once; toggle saves and survives reload')
+  await page.getByRole('searchbox', { name: '搜索设置', exact: true }).fill('图标大小')
+  await page.locator('.settings-results button').first().click()
+  await page.locator('[data-setting-key=icon_size].setting-highlight').waitFor()
+  await page.waitForFunction(() => document.activeElement === document.querySelector('input.range[aria-label=图标大小]'))
+  await page.getByRole('searchbox', { name: '搜索设置', exact: true }).fill('')
+  await page.getByRole('button', { name: '重置此页设置', exact: true }).click()
+  await page.getByRole('heading', { name: '重置当前设置页' }).waitFor()
+  await page.getByRole('button', { name: '取消', exact: true }).click()
+  report.checks.push('Search locates and focuses the field; page reset requires confirmation')
+  await navigate(page, '图标设置', 1440)
+  await page.screenshot({ path: fileURLToPath(new URL('../../docs/settings-refresh-desktop.png', import.meta.url)) })
+  await navigate(page, '数据管理', 1440)
+  assert.equal(await page.locator('.legacy-import').getAttribute('open'), null)
+  await page.locator('.legacy-import summary').click()
+  await page.getByText('选择 JSON 并恢复', { exact: true }).waitFor()
+  await page.screenshot({ path: fileURLToPath(new URL('../../docs/settings-refresh-data.png', import.meta.url)) })
+  await navigate(page, '搜索引擎', 1440)
+  await page.locator('button.add').click()
+  assert.equal(await page.locator('.settings-subdialog button.primary').evaluate(el => getComputedStyle(el).borderRadius), '12px')
+  await page.getByRole('button', { name: '取消', exact: true }).click()
+  report.checks.push('Data groups preserve legacy import; custom engine dialog uses shared controls')
+  await navigate(page, '其它设置', 1440)
+  await page.getByRole('button', { name: '深色', exact: true }).click()
+  await page.waitForFunction(() => document.documentElement.dataset.uptabTheme === 'dark')
+  await navigate(page, '图标设置', 1440)
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('#settings-section-title')).color === 'rgb(245, 245, 247)')
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('.smooth__text strong')).color === 'rgb(245, 245, 247)')
+  await page.waitForFunction(() => document.querySelector('.save-status')?.dataset.status === 'success')
+  await page.screenshot({ path: fileURLToPath(new URL('../../docs/settings-refresh-dark.png', import.meta.url)) })
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.locator('.mobile-back').click()
+  await page.screenshot({ path: fileURLToPath(new URL('../../docs/settings-refresh-mobile-nav.png', import.meta.url)) })
+  await navigate(page, '搜索框', 390)
+  await page.screenshot({ path: fileURLToPath(new URL('../../docs/settings-refresh-mobile.png', import.meta.url)) })
+  await page.locator('.mobile-back').click()
+  assert.equal(await page.locator('.side__item[aria-current=page]').evaluate(el => el === document.activeElement), true)
+  await page.keyboard.press('Escape')
+  assert.equal(await page.getByRole('dialog', { name: '设置', exact: true }).count(), 0)
+  report.checks.push('Dark theme, mobile back focus, and Escape close work')
+  assert.deepEqual(report.errors, [])
+  console.log(JSON.stringify(report, null, 2))
+} finally {
+  await browser.close()
+  await writeFile(new URL('../../docs/settings-preview-results.json', import.meta.url), JSON.stringify(report, null, 2) + '\n')
+}

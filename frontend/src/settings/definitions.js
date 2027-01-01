@@ -1,10 +1,23 @@
 import { GUEST_DEFAULTS } from '../data/preset.js'
 export const SETTINGS_GROUPS = [
-  { label: '账号与数据', sections: [{ id: 'account', label: '个人中心' }, { id: 'data', label: '数据管理' }] },
   { label: '桌面与外观', sections: [{ id: 'icon', label: '图标设置' }, { id: 'wallpaper', label: '壁纸设置' }, { id: 'dock', label: '底栏设置' }, { id: 'clock', label: '时间设置' }, { id: 'other', label: '其它设置' }] },
-  { label: '搜索与效率', sections: [{ id: 'search', label: '搜索框' }, { id: 'engine', label: '搜索引擎' }, { id: 'components', label: '组件设置' }] },
-  { label: '内容与帮助', sections: [{ id: 'hot', label: '热榜来源' }, { id: 'help', label: '使用帮助与扩展' }] },
+  { label: '搜索与组件', sections: [{ id: 'search', label: '搜索框' }, { id: 'engine', label: '搜索引擎' }, { id: 'components', label: '组件设置' }, { id: 'hot', label: '热榜来源' }] },
+  { label: '账号与数据', sections: [{ id: 'account', label: '个人中心' }, { id: 'data', label: '数据管理' }, { id: 'help', label: '使用帮助与扩展' }] },
 ]
+export const SECTION_DESCRIPTIONS = {
+  icon: '调整图标尺寸、名称与排列，让桌面更顺手。',
+  wallpaper: '挑选喜欢的背景，调整亮度与切换方式。',
+  dock: '设置底栏的显示范围、尺寸与玻璃质感。',
+  clock: '选择时间与日期的显示内容和文字样式。',
+  other: '调整主题、极简模式与页面操作习惯。',
+  search: '管理搜索体验，调整搜索框的外观与显示。',
+  engine: '选择常用搜索引擎，添加自己的搜索入口。',
+  components: '管理桌面组件，分别调整每个组件的配置。',
+  hot: '选择希望在热榜组件中显示的内容来源。',
+  account: '查看登录状态，管理账号与游客数据迁移。',
+  data: '导出备份、导入书签，或从恢复点找回数据。',
+  help: '了解常用操作，查看浏览器扩展安装说明。',
+}
 export const SECTIONS = SETTINGS_GROUPS.flatMap(g => g.sections)
 export const SECTION_ALIASES = { appearance: 'other', wallpapers: 'wallpaper', import: 'data', widgets: 'components' }
 export const resolveSection = id => SECTIONS.some(s => s.id === id) ? id : SECTION_ALIASES[id] || 'icon'

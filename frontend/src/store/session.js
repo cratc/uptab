@@ -42,6 +42,7 @@ export function createSessionStore({ runtime, state, resetSettingsSession, reset
         state.importWizard = null
         state.snapshots = []
         state.snapshotPreview = null
+        state.librarySource = null
         state.settings = {}
         state.saveError = ''
         state.openFolderId = 0

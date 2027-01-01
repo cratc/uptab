@@ -49,28 +49,25 @@ const registerHref = computed(() => withRedirect(cfg.register))
 <template>
   <div class="account">
     <template v-if="guest">
-      <h3 class="group">还没登录</h3>
+      <h3 class="group">游客模式</h3>
 
       <p class="tip">
-        现在是游客模式：这 {{ pages }} 个页签、{{ items }} 个书签只存在这个浏览器里，
-        清掉浏览器数据就没了，也不会同步到别的设备。
+        当前 {{ pages }} 个页签、{{ items }} 个书签保存在此浏览器。清除浏览器数据前，请先导出备份。
       </p>
 
       <p class="tip">
-        登录后看到的是账号自己的数据 —— 现在这份会原样留着，不会被带走。
-        登录后可在个人中心主动预览迁移，选择合并或替换。
+        登录后可跨设备使用账号数据。游客数据会保留在本机，你可以在个人中心预览并选择迁移。
       </p>
 
       <div class="acts">
         <a class="primary" :href="loginHref">登录</a>
 
         <a v-if="canRegister" class="ghost" :href="registerHref">注册</a>
-        <span v-else class="ghost is-off" title="本站暂未开放注册">注册</span>
+        <span v-else aria-disabled="true" class="ghost is-off" title="本站暂未开放注册">注册</span>
       </div>
 
       <p v-if="!canRegister" class="tip is-far">
-        本站还没开放注册。管理员在 WordPress 后台「设置 → 常规」里勾上
-        「任何人都可以注册」，这里就会变成可点的按钮。
+        本站暂未开放注册。如需账号，请联系管理员。
       </p>
     </template>
 
@@ -78,7 +75,7 @@ const registerHref = computed(() => withRedirect(cfg.register))
       <h3 class="group">已登录</h3>
 
       <p class="who">
-        <span class="who__name">{{ user.name || '（没读到名字）' }}</span>
+        <span class="who__name">{{ user.name || '当前用户' }}</span>
         <span class="who__id">#{{ user.id }}</span>
       </p>
 
@@ -95,29 +92,8 @@ const registerHref = computed(() => withRedirect(cfg.register))
 </template>
 
 <style scoped>
-  .account {
+.account {
     padding: 4px 2px 24px;
-  }
-
-  .group {
-    margin: 8px 0 10px;
-    color: var(--ut-ink-dim);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-  }
-
-  .tip {
-    margin: 0 0 14px;
-    color: var(--ut-ink-dim);
-    font-size: 12.5px;
-    line-height: 1.7;
-  }
-
-  .tip.is-far {
-    margin-top: 24px;
-    padding-top: 18px;
-    border-top: 1px solid var(--ut-line);
   }
 
   .acts {
@@ -127,51 +103,7 @@ const registerHref = computed(() => withRedirect(cfg.register))
     flex-wrap: wrap;
   }
 
-  .primary,
-  .ghost {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 96px;
-    padding: 9px 22px;
-    border-radius: 999px;
-    font-size: 13px;
-    text-decoration: none;
-    transition: background var(--ut-dur) var(--ut-ease), border-color var(--ut-dur) var(--ut-ease),
-      color var(--ut-dur) var(--ut-ease);
-  }
 
-  .primary {
-    background: var(--ut-primary);
-    color: #fff;
-  }
-
-  .primary:hover {
-    background: var(--ut-accent-press);
-  }
-
-  .ghost {
-    border: 1px solid var(--ut-line);
-    color: var(--ut-ink);
-  }
-
-  .ghost:hover {
-    border-color: rgba(0, 132, 255, 0.5);
-  }
-
-  .ghost.is-off {
-    opacity: 0.45;
-    cursor: not-allowed;
-  }
-
-  .ghost.is-danger {
-    color: var(--ut-danger);
-  }
-
-  .ghost.is-danger:hover {
-    border-color: var(--ut-danger);
-    background: rgba(255, 59, 48, 0.06);
-  }
 
   .who {
     display: flex;

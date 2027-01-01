@@ -197,12 +197,22 @@ function onMenu(page, event) {
   .tabs {
     position: fixed;
     top: 50%;
-    right: 18px;
+    right: 24px;
     transform: translateY(-50%);
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 5px;
     align-items: center;
+    max-height: calc(100dvh - 184px);
+    overflow-y: auto;
+    padding: 7px;
+    border: 1px solid var(--ut-glass-line);
+    border-radius: 28px;
+    background: var(--ut-glass-sheen), var(--ut-glass-thin);
+    backdrop-filter: blur(var(--ut-glass-blur)) saturate(var(--ut-glass-saturate));
+    -webkit-backdrop-filter: blur(var(--ut-glass-blur)) saturate(var(--ut-glass-saturate));
+    box-shadow: var(--ut-shadow-glass);
+    scrollbar-width: none;
     z-index: 20;
     /* 自动隐藏的滑入滑出就是靠这两条过渡 */
     transition: opacity var(--ut-dur-slow) var(--ut-ease),
@@ -251,7 +261,8 @@ function onMenu(page, event) {
   /* 一项 = 一个圆角块：上面圆形图标位，下面名称。宽度固定，整排才齐。 */
   .tabs__item {
     position: relative;
-    width: 64px;
+    width: 56px;
+    flex-shrink: 0;
     padding: 7px 4px 6px;
     display: flex;
     flex-direction: column;
@@ -259,9 +270,7 @@ function onMenu(page, event) {
     gap: 3px;
     border: 1px solid transparent;
     border-radius: var(--ut-radius-lg);
-    background: var(--ut-glass-thin);
-    backdrop-filter: blur(var(--ut-glass-blur)) saturate(var(--ut-glass-saturate));
-    -webkit-backdrop-filter: blur(var(--ut-glass-blur)) saturate(var(--ut-glass-saturate));
+    background: transparent;
     color: var(--ut-ink-dim);
     cursor: pointer;
     transition: background var(--ut-dur) var(--ut-ease), color var(--ut-dur) var(--ut-ease),
@@ -271,8 +280,8 @@ function onMenu(page, event) {
   .tabs__icon {
     display: grid;
     place-items: center;
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     transition: background var(--ut-dur) var(--ut-ease);
   }
@@ -299,7 +308,8 @@ function onMenu(page, event) {
     display: block;
     width: 100%;
     overflow: hidden;
-    font-size: 12px;
+    font-size: 11px;
+    font-weight: 500;
     line-height: 1.3;
     text-align: center;
     text-overflow: ellipsis;
@@ -325,17 +335,18 @@ function onMenu(page, event) {
    */
   .tabs.is-left {
     right: auto;
-    left: 18px;
+    left: 24px;
   }
 
   .tabs__item.is-on {
-    background: var(--ut-accent);
-    border-color: transparent;
-    color: var(--ut-ink-on-accent);
+    background: var(--ut-glass-strong);
+    border-color: var(--ut-glass-line);
+    box-shadow: var(--ut-glass-rim), var(--ut-shadow-sm);
+    color: var(--ut-accent);
   }
 
   .tabs__item.is-on .tabs__icon {
-    background: rgba(255, 255, 255, 0.22);
+    background: transparent;
   }
 
   .tabs__item.is-drop {
@@ -351,17 +362,16 @@ function onMenu(page, event) {
    */
   .tabs__add,
   .tabs__signin {
-    width: 64px;
+    width: 56px;
+    flex-shrink: 0;
     padding: 7px 4px 6px;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 3px;
-    border: 1px dashed var(--ut-line-strong);
+    border: 1px solid transparent;
     border-radius: var(--ut-radius-lg);
-    background: var(--ut-glass-thin);
-    backdrop-filter: blur(var(--ut-glass-blur)) saturate(var(--ut-glass-saturate));
-    -webkit-backdrop-filter: blur(var(--ut-glass-blur)) saturate(var(--ut-glass-saturate));
+    background: transparent;
     color: var(--ut-ink-dim);
     text-decoration: none;
     transition: background var(--ut-dur) var(--ut-ease), color var(--ut-dur) var(--ut-ease),
@@ -371,7 +381,7 @@ function onMenu(page, event) {
   /* 「添加」是空位，虚线更好认；「登录」是实打实的入口，用实线。 */
   .tabs__signin {
     border-style: solid;
-    border-color: var(--ut-glass-line);
+    border-color: transparent;
   }
 
   .tabs__add:hover,
@@ -410,7 +420,7 @@ function onMenu(page, event) {
       max-height: 88px;
       border: 1px solid var(--ut-glass-line);
       border-radius: 22px;
-      background: var(--ut-glass-strong);
+      background: var(--ut-glass-sheen), var(--ut-glass);
       backdrop-filter: blur(var(--ut-glass-blur)) saturate(var(--ut-glass-saturate));
       -webkit-backdrop-filter: blur(var(--ut-glass-blur)) saturate(var(--ut-glass-saturate));
       box-shadow: var(--ut-shadow-glass);

@@ -1,0 +1,14 @@
+{
+  "checks": [
+    "1440px: all 12 settings pages remain inside the viewport",
+    "1024px: all 12 settings pages remain inside the viewport",
+    "768px: all 12 settings pages remain inside the viewport",
+    "390px: all 12 settings pages remain inside the viewport",
+    "360px: all 12 settings pages remain inside the viewport",
+    "Search history appears once; toggle saves and survives reload",
+    "Search locates and focuses the field; page reset requires confirmation",
+    "Data groups preserve legacy import; custom engine dialog uses shared controls",
+    "Dark theme, mobile back focus, and Escape close work"
+  ],
+  "errors": []
+}

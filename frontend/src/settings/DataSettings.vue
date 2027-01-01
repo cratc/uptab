@@ -54,105 +54,44 @@ function restore(id) { askConfirm({ title: '恢复所选范围', text: '先保�
 
 <template>
   <div class="data">
-    <h3 data-setting-key="backup" tabindex="-1" class="group">完整备份 / 恢复（ZIP）</h3>
-    <p class="tip">包含外观、私有库分类和可读取的个人图片。草稿单独列出；外部图标和站点图库不抓取。恢复使用实体总配额。</p>
-    <button class="primary" @click="exportBackup">导出完整 ZIP</button>
-    <label class="upload"><input type="file" accept=".zip" @change="previewBackup($event.target.files[0]); $event.target.value = ''">选择 ZIP 并预览</label>
-    <RestorePreview />
-    <h3 class="group">导出</h3>
-
-    <p class="tip">
-      把当前的 {{ pages }} 个页签、{{ items }} 个书签，连同笔记一起打成一个 JSON 文件下载下来。
-      外观设置不在里面。
-    </p>
-
-    <button class="primary" type="button" :disabled="state.busy" @click="exportData">导出为 JSON</button>
-
-    <h3 class="group is-far">导入</h3>
-
-    <p class="tip">
-      选一个之前导出的 JSON，覆盖当前的页、书签与笔记。文件里的书签最多 {{ limit }} 个，
-      超了会被拒，不会写进去半个。导入后外观设置保持原样。
-    </p>
-
-    <label class="upload">
-      <input type="file" accept="application/json,.json" :disabled="state.busy" @change="onFile">
-      <span>{{ state.busy ? '处理中…' : '选择文件并导入' }}</span>
-    </label>
-    <h3 data-setting-key="import" tabindex="-1" class="group is-far">HTML / JSON 合并导入</h3>
-    <p class="tip">导入浏览器 HTML 或 uptab JSON，先预览目录映射、实际新增和重复项。可选择合并或覆盖，覆盖前保存恢复点。</p>
-    <label class="upload"><input class="bulk-file" type="file" accept=".html,.htm,.json" :disabled="state.busy" @change="openImport($event.target.files[0]); $event.target.value = ''"><span>选择文件并预览</span></label>
-    <h3 data-setting-key="snapshots" tabindex="-1" class="group is-far">最近恢复点</h3>
-    <p class="tip">每个身份保留最近 5 份；范围仅为桌面、Dock、笔记或私有库，不包含外观设置与图片。</p>
-    <button type="button" class="primary" @click="loadSnapshots">刷新恢复点</button><button class="primary" @click="(state.user?api:localApi).createSnapshot('full').then(loadSnapshots).catch(e=>say(e.message))">保存完整恢复点</button>
-    <div v-for="snapshot in state.snapshots" :key="snapshot.id" class="snapshot-row"><span>{{ snapshot.created_at }} · {{ snapshot.scope }} · 版本 {{ snapshot.revision }}</span><button type="button" @click="previewSnapshot(snapshot.id)">预览</button><button type="button" :disabled="state.busy" @click="restore(snapshot.id)">恢复</button></div>
-    <div v-if="state.snapshotPreview" class="snapshot-detail"><strong>恢复范围：{{ state.snapshotPreview.scope }}</strong><p>桌面 {{ state.snapshotPreview.data.desktop?.items?.length || 0 }} 项；私有库 {{ state.snapshotPreview.data.userlib?.items?.length || state.snapshotPreview.data.userlib?.userlib?.length || 0 }} 项</p><button type="button" @click="state.snapshotPreview = null">关闭预览</button></div>
+    <section class="data-card">
+      <h3 data-setting-key="backup" tabindex="-1" class="group">备份与导出</h3>
+      <p class="tip">完整 ZIP 包含桌面、外观、私有库和可读取的个人图片。外部图标与站点图库不包含在内；未保存的草稿会单独列出。</p>
+      <div class="settings-actions"><button class="primary" type="button" :disabled="state.busy" @click="exportBackup">导出完整 ZIP</button><button class="settings-button" type="button" :disabled="state.busy" @click="exportData">仅导出书签 JSON</button></div>
+      <p class="hint">当前共 {{ pages }} 个页签、{{ items }} 个书签。JSON 包含书签与笔记，不包含外观设置。</p>
+    </section>
+    <section class="data-card">
+      <h3 data-setting-key="import" tabindex="-1" class="group">导入书签</h3>
+      <p class="tip">支持浏览器 HTML 与 uptab JSON。先预览目录、新增内容和重复项，再选择合并或覆盖；覆盖前自动保存恢复点。</p>
+      <div class="settings-actions"><label class="upload"><input class="bulk-file" type="file" accept=".html,.htm,.json" :disabled="state.busy" @change="openImport($event.target.files[0]); $event.target.value = ''"><span>选择文件并预览</span></label></div>
+      <details class="legacy-import"><summary>从旧版 JSON 直接恢复</summary><p class="tip">将覆盖当前页签、书签与笔记，外观保持不变。文件内最多包含 {{ limit }} 个书签。</p><label class="upload"><input type="file" accept="application/json,.json" :disabled="state.busy" @change="onFile"><span>{{ state.busy ? '处理中…' : '选择 JSON 并恢复' }}</span></label></details>
+    </section>
+    <section class="data-card">
+      <h3 class="group">恢复完整备份</h3>
+      <p class="tip">选择之前导出的 ZIP，核对预览后恢复桌面、外观和个人图片。</p>
+      <div class="settings-actions"><label class="upload"><input type="file" accept=".zip" :disabled="state.busy" @change="previewBackup($event.target.files[0]); $event.target.value = ''">选择 ZIP 并预览</label></div>
+      <RestorePreview />
+    </section>
+    <section class="data-card">
+      <h3 data-setting-key="snapshots" tabindex="-1" class="group">最近恢复点</h3>
+      <p class="tip">为当前账号或游客保留最近 5 份记录，包含桌面、底栏、笔记或私有库，不包含外观与图片。</p>
+      <div class="settings-actions"><button class="settings-button" type="button" :disabled="state.busy" @click="(state.user?api:localApi).createSnapshot('full').then(loadSnapshots).catch(e=>say(e.message))">保存完整恢复点</button><button type="button" class="settings-button" @click="loadSnapshots">刷新列表</button></div>
+      <p v-if="!state.snapshots.length" class="snapshots-empty">暂无恢复点，可先保存一份当前数据。</p>
+      <div v-for="snapshot in state.snapshots" :key="snapshot.id" class="snapshot-row"><span>{{ snapshot.created_at }} · {{ snapshot.scope }} · 版本 {{ snapshot.revision }}</span><button class="settings-button" type="button" @click="previewSnapshot(snapshot.id)">预览</button><button class="settings-button" type="button" :disabled="state.busy" @click="restore(snapshot.id)">恢复</button></div>
+      <div v-if="state.snapshotPreview" class="snapshot-detail"><strong>恢复范围：{{ state.snapshotPreview.scope }}</strong><p>桌面 {{ state.snapshotPreview.data.desktop?.items?.length || 0 }} 项；私有库 {{ state.snapshotPreview.data.userlib?.items?.length || state.snapshotPreview.data.userlib?.userlib?.length || 0 }} 项</p><button class="settings-button" type="button" @click="state.snapshotPreview = null">关闭预览</button></div>
+    </section>
   </div>
 </template>
-
 <style scoped>
-  .data {
-    padding: 4px 2px 24px;
-  }
-
-  .group {
-    margin: 8px 0 10px;
-    color: var(--ut-ink-dim);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-  }
-
-  .group.is-far {
-    margin-top: 30px;
-    padding-top: 20px;
-    border-top: 1px solid var(--ut-line);
-  }
-
-  .tip {
-    margin: 0 0 14px;
-    color: var(--ut-ink-dim);
-    font-size: 12.5px;
-    line-height: 1.7;
-  }
-
-  .primary {
-    padding: 9px 22px;
-    border-radius: 999px;
-    background: var(--ut-primary);
-    color: #fff;
-    font-size: 13px;
-    transition: background var(--ut-dur) var(--ut-ease);
-  }
-
-  .primary:hover:not(:disabled) {
-    background: var(--ut-accent-press);
-  }
-
-  .primary:disabled {
-    opacity: 0.55;
-    cursor: default;
-  }
-
-  .upload {
-    display: inline-flex;
-    align-items: center;
-    padding: 9px 20px;
-    border: 1px dashed var(--ut-line);
-    border-radius: 999px;
-    color: var(--ut-ink-dim);
-    font-size: 13px;
-    cursor: pointer;
-    transition: border-color var(--ut-dur) var(--ut-ease), color var(--ut-dur) var(--ut-ease);
-  }
-
-  .upload:hover {
-    border-color: rgba(0, 132, 255, 0.5);
-    color: var(--ut-ink);
-  }
-
-  .upload input {
-    display: none;
-  }
-.snapshot-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--ut-line);font-size:12px;overflow-wrap:anywhere}.snapshot-row span{flex:1;min-width:160px}.snapshot-row button,.snapshot-detail button{padding:9px 12px;background:var(--ut-fill);border-radius:9px;color:var(--ut-ink)}.snapshot-detail{margin-top:16px;line-height:1.7;padding:14px;background:var(--ut-fill);border-radius:12px}
+.data { display:grid; gap:16px; }
+.data-card { padding:20px; border:1px solid var(--ut-line); border-radius:16px; background:var(--ut-glass-thin); }
+.data-card .group { margin-top:0; }
+.data-card .hint { margin-bottom:0; }
+.legacy-import { margin-top:18px; padding-top:14px; border-top:1px solid var(--ut-line); font-size:12px; }
+.legacy-import summary { color:var(--ut-ink-dim); cursor:pointer; line-height:1.7; }
+.snapshots-empty { color:var(--ut-ink-dim); font-size:12px; margin:18px 0 0; }
+.snapshot-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; padding:14px 0; border-bottom:1px solid var(--ut-line); font-size:12px; overflow-wrap:anywhere; }
+.snapshot-row span { flex:1; min-width:140px; }
+.snapshot-detail { margin-top:16px; line-height:1.7; padding:14px; background:var(--ut-fill); border-radius:12px; font-size:12px; }
+@media(max-width:700px) { .data-card { padding:16px; } }
 </style>

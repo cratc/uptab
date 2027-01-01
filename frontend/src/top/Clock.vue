@@ -104,10 +104,10 @@ const hasSub = computed(() => showDate.value || showWeek.value || showLunar.valu
     font-size: var(--ut-clock-size, 64px);
     font-weight: 200;
     line-height: 1;
-    letter-spacing: 0.04em;
+    letter-spacing: -0.055em;
     /* 秒数跳动时不让整行左右抖 */
     font-variant-numeric: tabular-nums;
-    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+    text-shadow: 0 2px 20px rgba(40, 66, 88, 0.08);
   }
 
   .clock__ch {
@@ -129,9 +129,9 @@ const hasSub = computed(() => showDate.value || showWeek.value || showLunar.valu
     flex-wrap: wrap;
     justify-content: center;
     gap: 4px 14px;
-    margin-top: 10px;
-    font-size: 14px;
-    letter-spacing: 0.14em;
+    margin-top: 18px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
     /*
      * 副行是日期 / 星期 / 农历，里面是汉字。要是跟着「时间字体」走，
      * 选到 7 段数码管那类字体时汉字会整体回退、阿拉伯数字却变成数码管，
@@ -140,7 +140,7 @@ const hasSub = computed(() => showDate.value || showWeek.value || showLunar.valu
     font-family: "HarmonyOS Sans SC", MiSans, "PingFang SC", "Microsoft YaHei UI",
       "Microsoft YaHei", system-ui, sans-serif;
     /* 副行跟着主色淡一档，别再单独配一个颜色 */
-    opacity: 0.72;
+    opacity: 0.65;
   }
 
   @media (max-width: 768px) {

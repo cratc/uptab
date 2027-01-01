@@ -1171,8 +1171,9 @@ export const localApi = {
 
   /* ----- 公共只读数据：直接转调服务器（后端已对未登录放开） ----- */
 
-  libraryCategories: () => remoteApi.libraryCategories(),
-  librarySites: (params) => remoteApi.librarySites(params),
+  libraryCategories: (options) => remoteApi.libraryCategories(options),
+  librarySites: (params, options) => remoteApi.librarySites(params, options),
+  librarySite: (id, options) => remoteApi.librarySite(id, options),
   widgetStats: () => remoteApi.widgetStats(),
   widgetData: (type, params) => remoteApi.widgetData(type, params),
   hotSources: () => remoteApi.hotSources(),

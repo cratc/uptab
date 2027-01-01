@@ -40,7 +40,8 @@ import { confirmBox, runConfirm, closeConfirm } from '../store.js'
     padding: 24px;
     background: var(--ut-scrim);
     backdrop-filter: blur(var(--ut-scrim-blur));
-    z-index: 90;
+    /* Teleport 到 body 后，需高于 WordPress 桌面挂载点（1000）和壁纸预览（1100）。 */
+    z-index: 1200;
   }
 
   .dlg {

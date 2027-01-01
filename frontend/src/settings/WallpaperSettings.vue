@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue'
+import SettingsIcon from './SettingsIcon.vue'
 import {
   state,
   setSetting,
@@ -19,9 +20,7 @@ import {
  * 「壁纸表现」调的是铺上去之后的样子（亮度 / 模糊 / 遮罩暗度），
  * 「其它设置」管换壁纸的节奏。
  *
- * 两个说明：
- * - 「深色模式自动压暗」深色模式还没做，这个值先存着，等它上线自动生效。
- * - 「自定义壁纸存储」是只读一行：自己传的壁纸存在本机浏览器里，不上服务器。
+ * 本机图片与主动同步的账号图片分别存储，清理操作只针对本机图片。
  */
 const s = state.settings
 
@@ -34,6 +33,20 @@ const AUTO_OPTIONS = [
 
 // settings.wallpaper 可能是 `local:<id>`，预览要拿解析后的真实地址，不然图是裂的
 const current = computed(() => resolveWallpaperUrl(s.wallpaper))
+const currentItem = computed(() => {
+  const reference = s.wallpaper
+  return state.wallpapers.find(one => (one.ref || one.url) === reference)
+    || state.customWallpapers.find(one => `local:${one.id}` === reference)
+    || state.accountWallpapers.find(one => one.ref === reference)
+})
+const currentTitle = computed(() => current.value ? currentItem.value?.title || currentItem.value?.name || '自选壁纸' : '默认渐变背景')
+const currentSource = computed(() => {
+  if (!current.value) return '柔和的渐变，让桌面保持轻盈。'
+  if (String(s.wallpaper).startsWith('builtin:')) return '内置壁纸 · 居中铺满桌面'
+  if (String(s.wallpaper).startsWith('local:')) return '本机图片 · 保存在当前浏览器'
+  if (currentItem.value?.source === 'account') return '账号图片 · 已主动同步'
+  return '自选壁纸 · 居中铺满桌面'
+})
 
 const usedText = computed(() => {
   const total = state.customWallpapers.reduce((sum, one) => sum + (Number(one.size) || 0), 0)
@@ -72,15 +85,25 @@ function askClearLocal() {
   <div class="wp">
     <h3 data-setting-key="wallpaper" tabindex="-1" class="group">当前壁纸</h3>
 
-    <div class="shot" :class="{ 'is-empty': !current }">
-      <img v-if="current" :src="current" alt="">
-      <span v-else class="shot__empty">默认渐变背景</span>
+    <div class="current-wallpaper">
+      <div class="shot" :class="{ 'is-empty': !current }">
+        <img v-if="current" :src="current" :alt="currentTitle">
+        <div v-else class="shot__empty">
+          <span class="shot__clock" aria-hidden="true">09:41</span>
+          <span>从喜欢的色彩开始</span>
+        </div>
+      </div>
+      <div class="shot__caption">
+        <span class="shot__icon"><SettingsIcon name="wallpaper" /></span>
+        <div class="shot__info"><strong>{{ currentTitle }}</strong><span>{{ currentSource }}</span></div>
+        <span class="shot__badge">正在使用</span>
+      </div>
     </div>
 
     <div class="acts">
-      <button class="ghost" type="button" @click="gotoMarket">去壁纸库挑一张</button>
+      <button class="primary" type="button" @click="gotoMarket">打开壁纸库</button>
       <button class="ghost" type="button" @click="shuffleWallpaper">换一张</button>
-      <button class="danger" type="button" :disabled="!current" @click="clearWallpaper">恢复默认背景</button>
+      <button class="ghost reset-wallpaper" type="button" :disabled="!current" @click="clearWallpaper">恢复默认背景</button>
     </div>
 
     <h3 class="group">壁纸表现</h3>
@@ -176,10 +199,10 @@ function askClearLocal() {
     </div>
 
     <p class="hint">
-      深色模式还没做，这个开关先存着，等深色模式上线后自动生效。
+      使用深色主题时自动降低壁纸亮度，让桌面内容更清晰。
     </p>
 
-    <h3 class="group">其它设置</h3>
+    <h3 class="group">其他设置</h3>
 
     <div class="field" data-setting-key="wall_auto_switch">
       <label class="field__label">自动随机切换</label>
@@ -231,11 +254,13 @@ function askClearLocal() {
       </div>
     </div>
 
-    <div class="field" data-setting-key="length">
+    <h3 class="group">图片与存储</h3>
+
+    <div class="field local-storage" data-setting-key="length">
       <label class="field__label">自定义壁纸存储</label>
       <div class="field__ctl is-end">
         <span class="store">
-          本地存储 · {{ state.customWallpapers.length }} 张 · {{ usedText }}
+          {{ state.customWallpapers.length }} 张 · {{ usedText }}
         </span>
         <button
           class="mini"
@@ -248,276 +273,38 @@ function askClearLocal() {
       </div>
     </div>
 
-    <p class="hint">
-      自己上传的壁纸只存在这台设备的浏览器里（IndexedDB），不会上传到服务器；
-      换设备或清浏览器缓存会丢失。公共图库里的图是管理员放在服务器上的。
-    </p>
+    <div class="storage-note">
+      <SettingsIcon name="data" />
+      <p>本机图片只保存在当前浏览器，清理浏览器数据后会丢失。{{ state.user ? '在壁纸库选择“同步到账号”，可主动保存到账号。' : '登录后，可在壁纸库主动选择同步到账号。' }}内置壁纸与站点图库不受本机清理影响。</p>
+    </div>
   </div>
 </template>
 
 <style scoped>
-  .wp {
-    padding: 4px 2px 24px;
-  }
-
-  .group {
-    margin: 8px 0 10px;
-    color: var(--ut-ink-dim);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-  }
-
-  .group:not(:first-child) {
-    margin-top: 26px;
-  }
-
-  .shot {
-    aspect-ratio: 16 / 9;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    border: 1px solid var(--ut-line);
-    border-radius: 14px;
-    /*
-     * 预览框在「没设壁纸」时露出来的底 —— 就是桌面那张默认蓝紫渐变，
-     * 别让它再显示成另一套颜色。
-     */
-    background:
-      radial-gradient(64% 46% at 10% -10%, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0) 60%),
-      radial-gradient(52% 46% at 86% 2%, rgba(194, 160, 255, 0.45) 0%, rgba(194, 160, 255, 0) 64%),
-      radial-gradient(66% 58% at 100% 108%, rgba(150, 108, 255, 0.45) 0%, rgba(150, 108, 255, 0) 62%),
-      linear-gradient(135deg, #bdd3ff 0%, #cbc9ff 38%, #e0caff 68%, #f0daff 100%);
-  }
-
-  .shot img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .shot__empty {
-    color: var(--ut-ink-dim);
-    font-size: 13px;
-  }
-
-  .acts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 14px;
-  }
-
-  .field {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 12px 2px;
-    border-bottom: 1px solid var(--ut-line);
-  }
-
-  .field__label {
-    flex: 0 0 140px;
-    font-size: 13.5px;
-  }
-
-  .field__ctl {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-  }
-
-  .field__ctl.is-end {
-    justify-content: flex-end;
-  }
-
-  .range {
-    flex: 1;
-    min-width: 0;
-    height: 4px;
-    appearance: none;
-    border-radius: 999px;
-    background: var(--ut-fill-2);
-    outline: none;
-  }
-
-  .range::-webkit-slider-thumb {
-    appearance: none;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: var(--ut-accent);
-    cursor: pointer;
-    box-shadow: var(--ut-shadow-sm);
-  }
-
-  .range:disabled {
-    opacity: 0.45;
-  }
-
-  .num {
-    width: 62px;
-    padding: 6px 8px;
-    border: 1px solid var(--ut-line);
-    border-radius: 9px;
-    background: var(--ut-fill);
-    font-size: 13px;
-    text-align: center;
-  }
-
-  .num:disabled {
-    opacity: 0.45;
-  }
-
-  .unit {
-    width: 20px;
-    color: var(--ut-ink-dim);
-    font-size: 12.5px;
-  }
-
-  .switch {
-    position: relative;
-    flex: 0 0 auto;
-    width: 44px;
-    height: 24px;
-    padding: 2px;
-    border-radius: 999px;
-    background: rgba(120, 120, 128, 0.32);
-    transition: background var(--ut-dur-slow) var(--ut-ease);
-  }
-
-  .switch__dot {
-    display: block;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: #fff;
-    transition: transform var(--ut-dur-slow) var(--ut-ease);
-  }
-
-  .switch.is-on {
-    background: var(--ut-primary);
-  }
-
-  .switch.is-on .switch__dot {
-    transform: translateX(20px);
-  }
-
-  .pick {
-    position: relative;
-    display: inline-flex;
-  }
-
-  .select {
-    appearance: none;
-    min-width: 120px;
-    padding: 7px 30px 7px 12px;
-    border: 1px solid var(--ut-line);
-    border-radius: 10px;
-    background: var(--ut-fill);
-    color: var(--ut-ink);
-    font-size: 13px;
-    cursor: pointer;
-  }
-
-  .select:focus {
-    border-color: rgba(0, 132, 255, 0.5);
-    outline: none;
-  }
-
-  .select option {
-    background: #ffffff;
-    color: var(--ut-ink);
-  }
-
-  .pick__caret {
-    position: absolute;
-    top: 50%;
-    right: 12px;
-    transform: translateY(-50%);
-    color: var(--ut-ink-dim);
-    font-size: 10px;
-    pointer-events: none;
-  }
-
-  .store {
-    color: var(--ut-ink-dim);
-    font-size: 12.5px;
-  }
-
-  .mini {
-    padding: 6px 14px;
-    border: 1px solid var(--ut-line);
-    border-radius: 999px;
-    color: var(--ut-ink-dim);
-    font-size: 12.5px;
-    transition: border-color var(--ut-dur) var(--ut-ease), color var(--ut-dur) var(--ut-ease);
-  }
-
-  .mini:hover:not(:disabled) {
-    border-color: rgba(255, 59, 48, 0.5);
-    color: var(--ut-danger);
-  }
-
-  .mini:disabled {
-    opacity: 0.45;
-    cursor: default;
-  }
-
-  /* 提示小字缩进到跟 label 对齐（140px label + 14px gap） */
-  .hint {
-    margin: 0;
-    padding: 8px 0 10px 154px;
-    border-bottom: 1px solid var(--ut-line);
-    color: var(--ut-ink-dim);
-    font-size: 12px;
-    line-height: 1.65;
-  }
-
-  .ghost {
-    padding: 9px 18px;
-    border: 1px solid var(--ut-line);
-    border-radius: 999px;
-    color: var(--ut-ink-dim);
-    font-size: 13px;
-    transition: border-color var(--ut-dur) var(--ut-ease), color var(--ut-dur) var(--ut-ease);
-  }
-
-  .ghost:hover {
-    border-color: rgba(0, 132, 255, 0.5);
-    color: var(--ut-ink);
-  }
-
-  .danger {
-    padding: 9px 18px;
-    border-radius: 999px;
-    color: var(--ut-danger);
-    font-size: 13px;
-    transition: background var(--ut-dur) var(--ut-ease);
-  }
-
-  .danger:hover:not(:disabled) {
-    background: rgba(224, 131, 111, 0.12);
-  }
-
-  .danger:disabled {
-    opacity: 0.4;
-    cursor: default;
-  }
-
-  .reset {
-    display: block;
-    margin: 28px auto 0;
-    padding: 10px 20px;
-    border-radius: 999px;
-    color: var(--ut-danger);
-    font-size: 13px;
-    transition: background var(--ut-dur-slow) var(--ut-ease);
-  }
-
-  .reset:hover {
-    background: rgba(224, 131, 111, 0.12);
+  .wp { padding: 4px 2px 24px; }
+  .current-wallpaper { margin-top: 14px; overflow: hidden; border: 1px solid var(--ut-line); border-radius: 16px; background: var(--ut-glass-thin); }
+  .shot { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ut-wallpaper-default); }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .shot__empty { display: flex; height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #fff; text-shadow: 0 2px 12px #0002; font-size: 12px; }
+  .shot__clock { font-size: clamp(34px, 6vw, 62px); line-height: 1; font-weight: 500; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+  .shot__caption { display: flex; align-items: center; gap: 11px; min-height: 74px; padding: 14px 16px; border-top: 1px solid var(--ut-line); }
+  .shot__icon { display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px; border-radius: 10px; color: var(--ut-accent); background: var(--ut-accent-weak); }
+  .shot__icon svg { width: 19px; height: 19px; }
+  .shot__info { display: grid; gap: 5px; min-width: 0; flex: 1; }
+  .shot__info strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ut-ink); font-size: 13px; font-weight: 600; }
+  .shot__info > span { color: var(--ut-ink-dim); font-size: 11px; line-height: 1.5; }
+  .shot__badge { flex: 0 0 auto; padding: 4px 8px; border-radius: 6px; color: var(--ut-accent); background: var(--ut-accent-weak); font-size: 10px; line-height: 1.5; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .acts .reset-wallpaper { margin-left: auto; }
+  .store { color: var(--ut-ink-dim); font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .storage-note { display: flex; gap: 10px; margin-top: 14px; padding: 14px; border: 1px solid var(--ut-line); border-radius: 12px; background: var(--ut-fill-3); }
+  .storage-note > svg { flex: 0 0 17px; width: 17px; height: 17px; margin-top: 2px; color: var(--ut-ink-dim); }
+  .storage-note p { margin: 0; color: var(--ut-ink-dim); font-size: 12px; line-height: 1.8; }
+  @media(max-width:700px) {
+    .shot__caption { gap: 9px; padding: 12px; }
+    .shot__icon { display: none; }
+    .shot__badge { padding: 3px 6px; }
+    .acts .reset-wallpaper { margin-left: 0; }
+    .local-storage .field__ctl { flex-basis: 100%; justify-content: space-between; }
   }
 </style>

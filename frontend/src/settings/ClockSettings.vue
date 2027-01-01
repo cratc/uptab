@@ -6,7 +6,7 @@ import { state, setSetting, resetClockSettings } from '../store.js'
  *
  * 字体这里给的是四套常用系统栈 + 四款随插件走的内置字体
  * （真实字体栈在 store.js 的 CLOCK_FONTS 里，内置字体的文件在 src/fonts/），
- * 大小是 px，颜色走色板 —— 第一个白点是默认色。
+ * 大小是 px，颜色走色板 —— 第一个蓝灰色点是默认色。
  */
 const s = state.settings
 
@@ -32,7 +32,7 @@ const FONTS = [
 ]
 
 const COLORS = [
-  '#ffffff', '#22d3ee', '#3b82f6', '#8b5cf6', '#22c55e',
+  '#24364b', '#ffffff', '#22d3ee', '#3b82f6', '#8b5cf6', '#22c55e',
   '#eab308', '#f97316', '#ef4444', '#ec4899',
 ]
 
@@ -134,150 +134,25 @@ function setSize(value) {
   </div>
 </template>
 
-<style scoped>
-  .clock-settings {
+<style scoped>.clock-settings {
     padding: 4px 2px 24px;
   }
 
-  .group {
-    margin: 6px 0 10px;
-    color: var(--ut-ink-dim);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-  }
 
-  .group:not(:first-child) {
-    margin-top: 26px;
-  }
-
-  .field {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 12px 2px;
-    border-bottom: 1px solid var(--ut-line);
-  }
-
-  .field__label {
-    flex: 0 0 108px;
-    font-size: 13.5px;
-  }
-
-  .field__ctl {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .field__ctl.is-end {
-    justify-content: flex-end;
-  }
-
-  .range {
-    flex: 1;
-    min-width: 0;
-    height: 4px;
-    appearance: none;
-    border-radius: 999px;
-    background: var(--ut-fill-2);
-    outline: none;
-  }
-
-  .range::-webkit-slider-thumb {
-    appearance: none;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: var(--ut-accent);
-    cursor: pointer;
-    box-shadow: var(--ut-shadow-sm);
-  }
-
-  .num {
-    width: 62px;
-    padding: 6px 8px;
-    border: 1px solid var(--ut-line);
-    border-radius: 9px;
-    background: var(--ut-fill);
-    font-size: 13px;
-    text-align: center;
-  }
-
-  /* 原生 select 长得各平台一样，自己包一层给它配个箭头 */
   .pick {
     position: relative;
     display: inline-flex;
   }
 
-  .select {
-    appearance: none;
-    min-width: 120px;
-    padding: 7px 30px 7px 12px;
-    border: 1px solid var(--ut-line);
-    border-radius: 10px;
-    background: var(--ut-fill);
-    color: var(--ut-ink);
-    font-size: 13px;
-    cursor: pointer;
-  }
-
-  .select:focus {
-    border-color: rgba(0, 132, 255, 0.5);
-    outline: none;
-  }
-
-  .select option {
-    background: #ffffff;
-    color: var(--ut-ink);
-  }
-
-  .pick__caret {
-    position: absolute;
-    top: 50%;
-    right: 12px;
-    transform: translateY(-50%);
-    color: var(--ut-ink-dim);
-    font-size: 10px;
-    pointer-events: none;
-  }
-
-  .switch {
-    position: relative;
-    flex: 0 0 auto;
-    width: 44px;
-    height: 24px;
-    padding: 2px;
-    border-radius: 999px;
-    background: rgba(120, 120, 128, 0.32);
-    transition: background var(--ut-dur-slow) var(--ut-ease);
-  }
-
-  .switch__dot {
-    display: block;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    background: #fff;
-    transition: transform var(--ut-dur-slow) var(--ut-ease);
-  }
-
-  .switch.is-on {
-    background: var(--ut-primary);
-  }
-
-  .switch.is-on .switch__dot {
-    transform: translateX(20px);
-  }
-
   .colors {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 8px;
   }
 
   .dot {
+    flex-shrink: 0;
     width: 24px;
     height: 24px;
     border: 1px solid rgba(0, 0, 0, 0.1);
@@ -298,7 +173,7 @@ function setSize(value) {
     display: grid;
     place-items: center;
     overflow: hidden;
-    /* 自定义那个点露个彩虹角，跟纯色点区分开 */
+
     background: conic-gradient(#f87171, #fbbf24, #4ade80, #38bdf8, #a78bfa, #f87171) !important;
   }
 
@@ -307,19 +182,5 @@ function setSize(value) {
     inset: 0;
     opacity: 0;
     cursor: pointer;
-  }
-
-  .reset {
-    display: block;
-    margin: 28px auto 0;
-    padding: 10px 20px;
-    border-radius: 999px;
-    color: var(--ut-danger);
-    font-size: 13px;
-    transition: background var(--ut-dur-slow) var(--ut-ease);
-  }
-
-  .reset:hover {
-    background: rgba(224, 131, 111, 0.12);
   }
 </style>
